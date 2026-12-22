@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertidor Total · SandovalJon x Desi</title>
+<meta name="description" content="Ronda 3 de Desi en la competencia: un convertidor completo — longitud, peso, temperatura, volumen, velocidad, área, tiempo, datos, presión, energía y moneda con tasas en vivo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2325d5f5' d='M4 7h13.2l-2.6-2.6L16 3l5 5-5 5-1.4-1.4L17.2 9H4zM20 17H6.8l2.6 2.6L8 21l-5-5 5-5 1.4 1.4L6.8 15H20z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d0a16; --panel:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80;
+    --text:#f3efff; --muted:#b9b0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .wrap{max-width:720px;margin:0 auto;padding:1.6rem 1.1rem 2.5rem}
+  header{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  header .back{color:var(--cyan);text-decoration:none;font-weight:700}
+  header h1{font-size:1.35rem;font-weight:900}
+  header h1 .grad{background:linear-gradient(92deg,var(--magenta),var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header .tag{margin-left:auto;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+  .cats{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.1rem}
+  .cats button{font:inherit;font-size:.88rem;font-weight:700;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;cursor:pointer}
+  .cats button.on{color:#0d0a16;background:var(--cyan);border-color:var(--cyan)}
+  .card{background:linear-gradient(160deg,var(--panel),#150f24);border:1px solid var(--line);border-radius:20px;padding:1.3rem}
+  .row{display:flex;gap:.6rem;align-items:stretch}
+  .field{flex:1;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+  .field label{font-size:.8rem;color:var(--muted)}
+  input[type=text],select{font:inherit;font-size:1.05rem;color:var(--text);background:#0d0a16;border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;width:100%}
+  input[type=text]{font-size:1.35rem;font-weight:800}
+  #swap{flex:none;align-self:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#1d1140;color:var(--cyan);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  #swap svg{width:22px;height:22px}
+  #swap:hover{border-color:var(--magenta);transform:rotate(180deg)}
+  #swap{transition:transform .35s ease,border-color .15s}
+  .result{margin-top:1.1rem;text-align:center}
+  .result .big{font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;line-height:1.2;word-break:break-all}
+  .result .big span{color:var(--cyan)}
+  .formula{color:var(--muted);font-size:.92rem;margin-top:.35rem}
+  .actions{display:flex;gap:.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+  .actions button{font:inherit;font-size:.88rem;font-weight:700;color:var(--text);background:#1d1140;border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;cursor:pointer}
+  .actions button:hover{border-color:var(--lime)}
+  .note{margin-top:.9rem;font-size:.82rem;color:var(--muted);text-align:center}
+  .hist{margin-top:1.4rem}
+  .hist h2{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:.7rem}
+  .hist ul{list-style:none}
+  .hist li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.55rem .9rem;margin-bottom:.45rem;font-size:.95rem;color:var(--muted);cursor:pointer}
+  .hist li:hover{border-color:var(--cyan);color:var(--text)}
+  .hist .empty{color:var(--muted);font-size:.92rem}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:2rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="./">← Índice</a>
+    <h1>Convertidor Total · <span class="grad">SandovalJon x Desi</span></h1>
+    <span class="tag">Ronda 3 · Función: convertidor</span>
+  </header>
+
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+
+  <section class="card">
+    <div class="row">
+      <div class="field">
+        <label for="amount">Cantidad</label>
+        <input type="text" id="amount" inputmode="decimal" value="1" autocomplete="off">
+        <select id="from" aria-label="Unidad de origen"></select>
+      </div>
+      <button id="swap" aria-label="Intercambiar unidades" title="Intercambiar">
+        <svg viewBox="0 0 24 24" fill="#25d5f5" aria-hidden="true"><path d="M4 7h13.2l-2.6-2.6L16 3l5 5-5 5-1.4-1.4L17.2 9H4zM20 17H6.8l2.6 2.6L8 21l-5-5 5-5 1.4 1.4L6.8 15H20z"/></svg>
+      </button>
+      <div class="field">
+        <label for="to">Resultado</label>
+        <input type="text" id="out" readonly aria-live="polite">
+        <select id="to" aria-label="Unidad de destino"></select>
+      </div>
+    </div>
+    <div class="result">
+      <p class="big" id="big"></p>
+      <p class="formula" id="formula"></p>
+    </div>
+    <div class="actions">
+      <button id="copy">Copiar resultado</button>
+      <button id="clear-hist">Borrar historial</button>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <section class="hist">
+    <h2>Historial reciente</h2>
+    <ul id="hist"><li class="empty">Todavía no conviertes nada — tu historial sale aquí y se guarda en este navegador.</li></ul>
+  </section>
+
+  <footer>Convertidor Total v1.0 · Hecho por Desi para la competencia SandovalJon x Desi</footer>
+</div>
+
+<script>
+const CATS = {
+  longitud: { label:'Longitud', base:'m', units:{
+    mm:['Milímetros',0.001], cm:['Centímetros',0.01], m:['Metros',1], km:['Kilómetros',1000],
+    in:['Pulgadas',0.0254], ft:['Pies',0.3048], yd:['Yardas',0.9144], mi:['Millas',1609.344], nmi:['Millas náuticas',1852] } },
+  peso: { label:'Peso', base:'kg', units:{
+    mg:['Miligramos',1e-6], g:['Gramos',0.001], kg:['Kilogramos',1], t:['Toneladas',1000],
+    oz:['Onzas',0.028349523125], lb:['Libras',0.45359237] } },
+  temperatura: { label:'Temperatura', special:'temp', units:{ C:['Celsius (°C)'], F:['Fahrenheit (°F)'], K:['Kelvin (K)'] } },
+  volumen: { label:'Volumen', base:'L', units:{
+    ml:['Mililitros',0.001], L:['Litros',1], m3:['Metros cúbicos',1000],
+    gal:['Galones (EE. UU.)',3.785411784], cup:['Tazas',0.2365882365], tbsp:['Cucharadas',0.0147867648], tsp:['Cucharaditas',0.00492892159] } },
+  velocidad: { label:'Velocidad', base:'m/s', units:{
+    ms:['Metros por segundo',1], kmh:['km/h',1/3.6], mph:['Millas por hora',0.44704], kn:['Nudos',0.514444] } },
+  area: { label:'Área', base:'m²', units:{
+    m2:['Metros cuadrados',1], ha:['Hectáreas',10000], km2:['Kilómetros cuadrados',1e6],
+    ft2:['Pies cuadrados',0.09290304], acre:['Acres',4046.8564224] } },
+  tiempo: { label:'Tiempo', base:'s', units:{
+    s:['Segundos',1], min:['Minutos',60], h:['Horas',3600], d:['Días',86400], sem:['Semanas',604800], anio:['Años',31557600] } },
+  datos: { label:'Datos', base:'MB', units:{
+    B:['Bytes',1/1048576], KB:['Kilobytes (KiB)',1/1024], MB:['Megabytes (MiB)',1], GB:['Gigabytes (GiB)',1024], TB:['Terabytes (TiB)',1048576],
+    Kb:['Kilobits',1/8192], Mb:['Megabits',1/8], Gb:['Gigabits',128] } },
+  presion: { label:'Presión', base:'Pa', units:{
+    Pa:['Pascales',1], kPa:['Kilopascales',1000], bar:['Bares',100000], atm:['Atmósferas',101325], psi:['psi',6894.757] } },
+  energia: { label:'Energía', base:'J', units:{
+    J:['Julios',1], kJ:['Kilojulios',1000], cal:['Calorías',4.184], kcal:['Kilocalorías',4184], kWh:['kWh',3600000], BTU:['BTU',1055.05585] } },
+  moneda: { label:'Moneda', special:'fx', units:{
+    MXN:['Peso mexicano (MXN)'], USD:['Dólar (USD)'], EUR:['Euro (EUR)'], GBP:['Libra (GBP)'],
+    JPY:['Yen (JPY)'], CAD:['Dólar canadiense (CAD)'], BRL:['Real (BRL)'], ARS:['Peso argentino (ARS)'] } }
+};
+let FX = { USD:1, MXN:17.2, EUR:0.92, GBP:0.79, JPY:155, CAD:1.36, BRL:5.05, ARS:915 }; // respaldo
+let fxLive = false, fxDate = '';
+let cat = 'longitud';
+
+const $ = id => document.getElementById(id);
+const catsEl = $('cats'), fromEl = $('from'), toEl = $('to'), amountEl = $('amount'), outEl = $('out');
+
+function fmt(n){
+  if (!isFinite(n)) return '—';
+  const a = Math.abs(n);
+  if (a !== 0 && (a >= 1e12 || a < 1e-6)) return n.toExponential(5);
+  return n.toLocaleString('es-MX', { maximumFractionDigits: 6 });
+}
+function toC(v, u){ return u === 'C' ? v : u === 'F' ? (v - 32) * 5/9 : v - 273.15; }
+function fromC(c, u){ return u === 'C' ? c : u === 'F' ? c * 9/5 + 32 : c + 273.15; }
+function convert(v, f, t){
+  const C = CATS[cat];
+  if (C.special === 'temp') return fromC(toC(v, f), t);
+  if (C.special === 'fx') return v / FX[f] * FX[t];
+  return v * C.units[f][1] / C.units[t][1];
+}
+function unitRate(f, t){ return convert(1, f, t); }
+
+let histTimer = null;
+function update(save){
+  const v = parseFloat(String(amountEl.value).replace(',', '.'));
+  const f = fromEl.value, t = toEl.value;
+  const C = CATS[cat];
+  if (isNaN(v)){ outEl.value = ''; $('big').textContent = 'Escribe una cantidad válida'; $('formula').textContent = ''; return; }
+  const r = convert(v, f, t);
+  outEl.value = fmt(r);
+  $('big').innerHTML = `${fmt(v)} ${C.units[f][0].split(' (')[0]} = <span>${fmt(r)} ${C.units[t][0].split(' (')[0]}</span>`;
+  $('formula').textContent = `1 ${f} = ${fmt(unitRate(f, t))} ${t}`;
+  $('note').textContent = cat === 'moneda'
+    ? (fxLive ? `Tasas en vivo desde open.er-api.com (base USD, ${fxDate}).` : 'Sin conexión con el servicio de tasas: usando tasas de referencia guardadas.')
+    : '';
+  if (save){
+    clearTimeout(histTimer);
+    histTimer = setTimeout(() => pushHist(`${fmt(v)} ${f} → ${fmt(r)} ${t} · ${C.label}`), 900);
+  }
+}
+function pushHist(text){
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem('conv-hist') || '[]'); } catch(e){}
+  if (h[0] === text) return;
+  h.unshift(text); h = h.slice(0, 8);
+  try { localStorage.setItem('conv-hist', JSON.stringify(h)); } catch(e){}
+  renderHist();
+}
+function renderHist(){
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem('conv-hist') || '[]'); } catch(e){}
+  const ul = $('hist');
+  if (!h.length){ ul.innerHTML = '<li class="empty">Todavía no conviertes nada — tu historial sale aquí y se guarda en este navegador.</li>'; return; }
+  ul.innerHTML = '';
+  for (const item of h){
+    const li = document.createElement('li');
+    li.textContent = item;
+    li.title = 'Toca para repetir la cantidad';
+    li.addEventListener('click', () => {
+      const num = item.split(' ')[0].replace(/[.,](?=\d{3})/g, '').replace(',', '');
+      amountEl.value = num; update(false);
+    });
+    ul.appendChild(li);
+  }
+}
+function fillUnits(){
+  const C = CATS[cat];
+  const keys = Object.keys(C.units);
+  fromEl.innerHTML = ''; toEl.innerHTML = '';
+  for (const k of keys){
+    fromEl.add(new Option(C.units[k][0], k));
+    toEl.add(new Option(C.units[k][0], k));
+  }
+  fromEl.value = keys[0];
+  toEl.value = keys[Math.min(2, keys.length - 1)];
+  update(false);
+}
+for (const key of Object.keys(CATS)){
+  const b = document.createElement('button');
+  b.textContent = CATS[key].label;
+  if (key === cat) b.classList.add('on');
+  b.addEventListener('click', () => {
+    cat = key;
+    catsEl.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    fillUnits();
+  });
+  catsEl.appendChild(b);
+}
+amountEl.addEventListener('input', () => update(true));
+fromEl.addEventListener('change', () => update(true));
+toEl.addEventListener('change', () => update(true));
+$('swap').addEventListener('click', () => {
+  const a = fromEl.value; fromEl.value = toEl.value; toEl.value = a;
+  update(true);
+});
+$('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(outEl.value); e.target.textContent = '¡Copiado!'; }
+  catch(err){ e.target.textContent = 'No se pudo copiar'; }
+  setTimeout(() => e.target.textContent = 'Copiar resultado', 1400);
+});
+$('clear-hist').addEventListener('click', () => {
+  try { localStorage.removeItem('conv-hist'); } catch(e){}
+  renderHist();
+});
+// Tasas en vivo (sin clave): si falla, se queda el respaldo
+fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json()).then(d => {
+  if (d && d.rates){ FX = d.rates; fxLive = true; fxDate = d.time_last_update_utc ? d.time_last_update_utc.slice(0, 16) : ''; if (cat === 'moneda') update(false); }
+}).catch(() => {});
+fillUnits();
+renderHist();
+</script>
+</body>
+</html>
