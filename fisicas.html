@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Simulador de Físicas · SandovalJon x Desi</title>
+<meta name="description" content="Ronda 3 de Desi en la competencia: un simulador de físicas interactivo — gravedad, rebote, fricción y cuerpos que puedes lanzar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='%23ff2ea6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#07030f; --panel:#140a2c; --line:#3b1d8f;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80; --yellow:#fde047;
+    --text:#f3efff; --muted:#b9b0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  header{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+  header .back{color:var(--cyan);text-decoration:none;font-weight:700;font-size:.92rem}
+  header h1{font-size:1.12rem;font-weight:900}
+  header h1 .grad{background:linear-gradient(92deg,var(--magenta),var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header .tag{margin-left:auto;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+  #hud{display:flex;gap:1rem;padding:.45rem 1rem;font-size:.85rem;color:var(--muted);background:rgba(20,10,44,.6);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  #hud b{color:var(--text)}
+  #stage{flex:1;position:relative}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  #panel{display:flex;gap:.9rem;align-items:center;padding:.7rem 1rem;background:var(--panel);border-top:1px solid var(--line);flex-wrap:wrap}
+  .ctl{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;color:var(--muted);min-width:110px;flex:1}
+  .ctl output{color:var(--text);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--magenta)}
+  .btns{display:flex;gap:.45rem;flex-wrap:wrap}
+  button{font:inherit;font-size:.85rem;font-weight:700;color:var(--text);background:#1d1140;border:1px solid var(--line);border-radius:999px;padding:.42rem .85rem;cursor:pointer;transition:border-color .15s,transform .15s}
+  button:hover{border-color:var(--magenta);transform:translateY(-1px)}
+  button.on{border-color:var(--lime);color:var(--lime)}
+  button.warn:hover{border-color:#f87171;color:#f87171}
+  .hint{width:100%;font-size:.8rem;color:var(--muted)}
+  @media (max-width:640px){ .ctl{min-width:44%} header .tag{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./">← Índice</a>
+  <h1>Simulador de Físicas · <span class="grad">SandovalJon x Desi</span></h1>
+  <span class="tag">Ronda 3 · Función: simulador</span>
+</header>
+<div id="hud">
+  <span>FPS: <b id="fps">—</b></span>
+  <span>Cuerpos: <b id="count">0</b></span>
+  <span>Gravedad: <b id="gname">Tierra</b></span>
+  <span>Energía total: <b id="energy">0</b></span>
+</div>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="panel">
+  <label class="ctl">Gravedad <output id="o-grav">9.8 m/s²</output>
+    <input id="grav" type="range" min="0" max="25" step="0.1" value="9.8"></label>
+  <label class="ctl">Rebote <output id="o-rest">0.82</output>
+    <input id="rest" type="range" min="0" max="0.99" step="0.01" value="0.82"></label>
+  <label class="ctl">Fricción del aire <output id="o-drag">0.10 %</output>
+    <input id="drag" type="range" min="0" max="2" step="0.05" value="0.1"></label>
+  <label class="ctl">Tamaño al crear <output id="o-size">26 px</output>
+    <input id="size" type="range" min="10" max="60" step="1" value="26"></label>
+  <div class="btns">
+    <button data-preset="tierra">Tierra</button>
+    <button data-preset="luna">Luna</button>
+    <button data-preset="jupiter">Júpiter</button>
+    <button data-preset="cero">Gravedad cero</button>
+    <button id="btn-box">Crear: bolas</button>
+    <button id="btn-trail" class="on">Estelas</button>
+    <button id="btn-rain">Lluvia ×20</button>
+    <button id="btn-pause">Pausar</button>
+    <button id="btn-clear" class="warn">Limpiar</button>
+  </div>
+  <p class="hint">Toca o haz clic para crear un cuerpo · arrastra sobre un cuerpo para agarrarlo y lanzarlo · doble clic para explotar todo hacia afuera.</p>
+</div>
+
+<script>
+const stage = document.getElementById('stage');
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = Math.min(devicePixelRatio || 1, 2);
+function resize(){
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height;
+  cv.width = W * DPR; cv.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+resize(); addEventListener('resize', resize);
+
+const COLORS = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd', '#4ade80', '#fde047'];
+const PXM = 50; // píxeles por metro
+let bodies = [];
+let mode = 'ball'; // 'ball' | 'box'
+let trailsOn = true;
+let paused = false;
+const P = { grav: 9.8, rest: 0.82, drag: 0.001, size: 26 };
+
+function spawn(x, y, r, kind){
+  bodies.push({
+    x, y, vx: (Math.random()-.5)*40, vy: 0,
+    r: r || P.size * (0.7 + Math.random()*0.6),
+    kind: kind || mode,
+    rot: Math.random()*Math.PI, vr: (Math.random()-.5)*2,
+    color: COLORS[Math.random()*COLORS.length|0],
+    trail: []
+  });
+  if (bodies.length > 260) bodies.splice(0, bodies.length - 260);
+}
+// Escena inicial
+for (let i = 0; i < 14; i++) spawn(60 + Math.random()*500, 40 + Math.random()*160);
+
+let grabbed = null, grabOff = {x:0, y:0}, lastPtr = null, ptrHist = [];
+function ptrPos(e){
+  const r = cv.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
+  return { x: t.clientX - r.left, y: t.clientY - r.top };
+}
+function down(e){
+  const p = ptrPos(e);
+  grabbed = null;
+  for (let i = bodies.length - 1; i >= 0; i--){
+    const b = bodies[i];
+    if (Math.hypot(b.x - p.x, b.y - p.y) < b.r + 6){ grabbed = b; break; }
+  }
+  if (grabbed){ grabOff = { x: grabbed.x - p.x, y: grabbed.y - p.y }; grabbed.trail = []; }
+  else spawn(p.x, p.y);
+  lastPtr = p; ptrHist = [{...p, t: performance.now()}];
+  e.preventDefault();
+}
+function move(e){
+  if (!grabbed) return;
+  const p = ptrPos(e);
+  grabbed.x = p.x + grabOff.x; grabbed.y = p.y + grabOff.y;
+  grabbed.vx = 0; grabbed.vy = 0;
+  ptrHist.push({...p, t: performance.now()});
+  if (ptrHist.length > 6) ptrHist.shift();
+  e.preventDefault();
+}
+function up(e){
+  if (grabbed && ptrHist.length > 1){
+    const a = ptrHist[0], b = ptrHist[ptrHist.length - 1];
+    const dt = Math.max((b.t - a.t) / 1000, 0.016);
+    grabbed.vx = (b.x - a.x) / dt;
+    grabbed.vy = (b.y - a.y) / dt;
+  }
+  grabbed = null;
+}
+cv.addEventListener('pointerdown', down);
+cv.addEventListener('pointermove', move);
+addEventListener('pointerup', up);
+cv.addEventListener('dblclick', () => {
+  for (const b of bodies){
+    const dx = b.x - W/2, dy = b.y - H/2, d = Math.hypot(dx, dy) || 1;
+    b.vx += dx/d * 420; b.vy += dy/d * 420 - 120;
+  }
+});
+
+function step(dt){
+  const g = P.grav * PXM;
+  for (const b of bodies){
+    if (b === grabbed) continue;
+    b.vy += g * dt;
+    const dr = Math.max(0, 1 - P.drag * 60 * dt);
+    b.vx *= dr; b.vy *= dr;
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    b.rot += b.vr * dt;
+    // Paredes
+    if (b.x < b.r){ b.x = b.r; b.vx = -b.vx * P.rest; b.vr += b.vy * 0.002; }
+    if (b.x > W - b.r){ b.x = W - b.r; b.vx = -b.vx * P.rest; b.vr -= b.vy * 0.002; }
+    if (b.y < b.r){ b.y = b.r; b.vy = -b.vy * P.rest; }
+    if (b.y > H - b.r){
+      b.y = H - b.r; b.vy = -b.vy * P.rest;
+      b.vx *= 0.92; // fricción con el suelo
+      if (Math.abs(b.vy) < 14) b.vy = 0;
+    }
+    if (trailsOn){
+      b.trail.push({x: b.x, y: b.y});
+      if (b.trail.length > 16) b.trail.shift();
+    } else if (b.trail.length) b.trail.length = 0;
+  }
+  // Colisiones simples entre círculos (las cajas se tratan por su radio)
+  for (let i = 0; i < bodies.length; i++){
+    for (let j = i + 1; j < bodies.length; j++){
+      const a = bodies[i], b = bodies[j];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const rr = a.r + b.r, d2 = dx*dx + dy*dy;
+      if (d2 > rr*rr || d2 === 0) continue;
+      const d = Math.sqrt(d2), nx = dx/d, ny = dy/d, overlap = (rr - d) / 2;
+      if (a !== grabbed){ a.x -= nx*overlap; a.y -= ny*overlap; }
+      if (b !== grabbed){ b.x += nx*overlap; b.y += ny*overlap; }
+      const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+      const vn = rvx*nx + rvy*ny;
+      if (vn < 0){
+        const imp = -(1 + P.rest) * vn / 2;
+        a.vx -= imp*nx; a.vy -= imp*ny;
+        b.vx += imp*nx; b.vy += imp*ny;
+      }
+    }
+  }
+}
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  // Rejilla tenue
+  ctx.strokeStyle = 'rgba(59,29,143,.35)'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let x = 0; x <= W; x += 44){ ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+  for (let y = 0; y <= H; y += 44){ ctx.moveTo(0, y); ctx.lineTo(W, y); }
+  ctx.stroke();
+  for (const b of bodies){
+    if (b.trail.length > 1){
+      ctx.strokeStyle = b.color + '55'; ctx.lineWidth = 2; ctx.beginPath();
+      b.trail.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+      ctx.stroke();
+    }
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.fillStyle = b.color;
+    ctx.shadowColor = b.color; ctx.shadowBlur = 14;
+    if (b.kind === 'box'){
+      ctx.rotate(b.rot);
+      ctx.fillRect(-b.r*0.85, -b.r*0.85, b.r*1.7, b.r*1.7);
+    } else {
+      ctx.beginPath(); ctx.arc(0, 0, b.r, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      ctx.beginPath(); ctx.arc(-b.r*0.32, -b.r*0.32, b.r*0.22, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+const elFps = document.getElementById('fps'), elCount = document.getElementById('count'),
+      elEnergy = document.getElementById('energy'), elGname = document.getElementById('gname');
+let last = performance.now(), frames = 0, fpsT = 0;
+function loop(now){
+  const dt = Math.min((now - last) / 1000, 0.033); last = now;
+  if (!paused && dt > 0) step(dt);
+  draw();
+  frames++; fpsT += dt;
+  if (fpsT >= 0.5){
+    elFps.textContent = Math.round(frames / fpsT);
+    frames = 0; fpsT = 0;
+    elCount.textContent = bodies.length;
+    let e = 0;
+    for (const b of bodies) e += 0.5 * (b.vx*b.vx + b.vy*b.vy) / 1000;
+    elEnergy.textContent = Math.round(e) + ' kJ·px';
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// Controles
+const $ = id => document.getElementById(id);
+function bindRange(id, out, fmt, apply, gname){
+  $(id).addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    apply(v); $(out).textContent = fmt(v);
+    if (gname !== undefined) elGname.textContent = gname;
+  });
+}
+bindRange('grav', 'o-grav', v => v.toFixed(1) + ' m/s²', v => P.grav = v, 'Personalizada');
+bindRange('rest', 'o-rest', v => v.toFixed(2), v => P.rest = v);
+bindRange('drag', 'o-drag', v => v.toFixed(2) + ' %', v => P.drag = v / 100);
+bindRange('size', 'o-size', v => v + ' px', v => P.size = v);
+const PRESETS = { tierra:[9.8,'Tierra'], luna:[1.6,'Luna'], jupiter:[24.8,'Júpiter'], cero:[0,'Gravedad cero'] };
+document.querySelectorAll('[data-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const [g, name] = PRESETS[btn.dataset.preset];
+    P.grav = g; $('grav').value = g;
+    $('o-grav').textContent = g.toFixed(1) + ' m/s²';
+    elGname.textContent = name;
+  });
+});
+$('btn-box').addEventListener('click', e => {
+  mode = mode === 'ball' ? 'box' : 'ball';
+  e.target.textContent = mode === 'ball' ? 'Crear: bolas' : 'Crear: cajas';
+});
+$('btn-trail').addEventListener('click', e => {
+  trailsOn = !trailsOn; e.target.classList.toggle('on', trailsOn);
+});
+$('btn-rain').addEventListener('click', () => {
+  for (let i = 0; i < 20; i++) spawn(Math.random()*W, -20 - Math.random()*160);
+});
+$('btn-pause').addEventListener('click', e => {
+  paused = !paused; e.target.textContent = paused ? 'Seguir' : 'Pausar';
+});
+$('btn-clear').addEventListener('click', () => { bodies = []; });
+</script>
+</body>
+</html>
