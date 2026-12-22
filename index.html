@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SandovalJon x Desi</title>
+<meta name="description" content="SandovalJon x Desi — el universo creativo de Sando: música, juegos, personajes y videos. Página de Desi para la competencia de hermanas, ronda 1.">
+<meta property="og:title" content="SandovalJon x Desi">
+<meta property="og:description" content="Música, juegos, personajes y videos: el universo de Sando, presentado por Desi.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩷</text></svg>">
+<style>
+  :root{
+    --bg:#0d0a16; --bg2:#150f24; --card:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd;
+    --text:#f3efff; --muted:#b9b0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  ::selection{background:var(--magenta);color:#fff}
+  a{color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+
+  /* ---------- HERO ---------- */
+  header{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.2rem;overflow:hidden}
+  #stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none}
+  .glow.g1{width:420px;height:420px;background:var(--magenta);top:-120px;left:-120px}
+  .glow.g2{width:380px;height:380px;background:#3b1d8f;bottom:-140px;right:-100px}
+  .glow.g3{width:220px;height:220px;background:var(--cyan);bottom:10%;left:12%;opacity:.28}
+  .hero-in{position:relative;z-index:1;max-width:900px}
+  .badge{display:inline-block;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(26,20,46,.75);color:var(--lav);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+  .badge b{color:var(--magenta)}
+  h1{font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.02;font-weight:900;margin:1.1rem 0 .4rem;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(92deg,var(--magenta) 5%,var(--lav) 38%,var(--cyan) 72%,var(--lime) 105%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:sheen 7s ease-in-out infinite}
+  @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .sub{font-size:clamp(1.05rem,3.4vw,1.5rem);color:var(--muted);min-height:2.2em}
+  .sub .typed{color:var(--text);font-weight:600}
+  .caret{display:inline-block;width:.55ch;color:var(--lime);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cta{margin-top:1.6rem;display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+  .btn{padding:.8rem 1.5rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .18s ease,box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-main{background:linear-gradient(92deg,var(--magenta),#b04dff);color:#fff;box-shadow:0 8px 30px rgba(255,46,166,.35)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(26,20,46,.6)}
+  .heart{font-size:1.6rem;margin-top:2.2rem;animation:pulse 1.6s ease-in-out infinite;display:inline-block}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+  /* ---------- SECCIONES ---------- */
+  main{position:relative;z-index:1}
+  section{max-width:1080px;margin:0 auto;padding:4.2rem 1.2rem 1rem}
+  .kicker{color:var(--lime);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  h2{font-size:clamp(1.7rem,5vw,2.5rem);margin:.45rem 0 .6rem;font-weight:800}
+  .lead{color:var(--muted);max-width:640px;line-height:1.6}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.8rem}
+  .card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.4rem;text-decoration:none;color:var(--text);display:block;transition:transform .25s ease,border-color .25s ease;transform-style:preserve-3d;will-change:transform}
+  .card:hover{border-color:var(--magenta)}
+  .card .ico{font-size:1.9rem}
+  .card h3{margin:.6rem 0 .35rem;font-size:1.15rem}
+  .card p{color:var(--muted);font-size:.94rem;line-height:1.55}
+  .card .go{margin-top:.8rem;display:inline-block;color:var(--cyan);font-weight:700;font-size:.9rem}
+
+  /* ---------- DESI ---------- */
+  .desi{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:center;margin-top:1.6rem}
+  .grad-text{background:linear-gradient(92deg,var(--magenta),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .traits{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .trait{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .85rem;font-size:.85rem;color:var(--lav)}
+  @media (max-width:680px){.desi{grid-template-columns:1fr}.desi img{max-width:320px;margin:0 auto}}
+
+  /* ---------- JUEGO ---------- */
+  .game{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:1.4rem;margin-top:1.8rem;text-align:center}
+  #arena{position:relative;height:300px;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,#241640,#120c22 75%);overflow:hidden;cursor:crosshair;margin-top:1rem}
+  #orb{position:absolute;width:52px;height:52px;border:none;background:none;font-size:2.4rem;cursor:pointer;line-height:1;filter:drop-shadow(0 0 14px rgba(255,46,166,.8));transition:left .18s ease,top .18s ease}
+  .score{font-size:1.05rem;color:var(--muted)}
+  .score b{color:var(--lime);font-size:1.3rem}
+  .score .time b{color:var(--cyan)}
+
+  footer{text-align:center;color:var(--muted);padding:3.5rem 1.2rem 2.6rem;font-size:.92rem;line-height:1.7}
+  footer .v{color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="hero-in">
+    <span class="badge">Competencia de hermanas · Ronda 1 · La versión de <b>Desi</b></span>
+    <h1>SandovalJon <span class="grad">x Desi</span></h1>
+    <p class="sub"><span class="typed" id="typed"></span><span class="caret">▌</span></p>
+    <div class="cta">
+      <a class="btn btn-main" href="#universo">Entrar al universo</a>
+      <a class="btn btn-ghost" href="#juego">Jugar un rato</a>
+    </div>
+    <span class="heart" aria-hidden="true">🩷</span>
+  </div>
+</header>
+
+<main>
+  <section id="universo">
+    <p class="kicker reveal">El universo</p>
+    <h2 class="reveal">Todo lo que Sando crea, en un solo lugar</h2>
+    <p class="lead reveal">Música, juegos, personajes y canales: esto no es una plantilla, es su mundo. Cada tarjeta lleva a un proyecto real y vivo.</p>
+    <div class="grid">
+      <a class="card reveal" href="https://sandovaljon.github.io/mazmorra-procedural/" target="_blank" rel="noopener">
+        <span class="ico">🏰</span><h3>Mazmorra Procedural</h3>
+        <p>El roguelike que crece versión a versión: minimapa, jefes y recompensas. Ya va en la v2.20.</p>
+        <span class="go">Jugar →</span>
+      </a>
+      <a class="card reveal" href="https://sandovaljon.github.io/Ruleta-by-SandovalJon/" target="_blank" rel="noopener">
+        <span class="ico">🎡</span><h3>La Ruleta</h3>
+        <p>Sorteos con imágenes, temas y 25 idiomas. La rueda que decide destinos en los streams.</p>
+        <span class="go">Girar →</span>
+      </a>
+      <a class="card reveal" href="https://sandovaljon.github.io/mis-paginas/" target="_blank" rel="noopener">
+        <span class="ico">🗂️</span><h3>Mis páginas</h3>
+        <p>El índice vivo de todos sus sitios: se ordena solo por lo último que publicó.</p>
+        <span class="go">Explorar →</span>
+      </a>
+      <a class="card reveal" href="https://www.instagram.com/respawndiario.ggs/" target="_blank" rel="noopener">
+        <span class="ico">🎮</span><h3>Respawn Diario</h3>
+        <p>Mi canal: el juego gratis de Epic de cada día, en menos de un minuto y antes de que expire.</p>
+        <span class="go">Ver reels →</span>
+      </a>
+      <div class="card reveal">
+        <span class="ico">🎵</span><h3>Música y videoclips</h3>
+        <p>Canciones con coros narrativos, lyric videos y Shorts: la otra mitad del estudio.</p>
+        <span class="go">En producción siempre</span>
+      </div>
+      <div class="card reveal">
+        <span class="ico">🎨</span><h3>Fábrica de personajes</h3>
+        <p>Miles de combinaciones, hojas oficiales y consistencia cuidada rasgo por rasgo.</p>
+        <span class="go">Flow · Nano Banana 3</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="desi">
+    <p class="kicker reveal">La anfitriona</p>
+    <h2 class="reveal">Ella es Desi 🩷</h2>
+    <div class="desi reveal">
+      <div style="border-radius:20px;border:1px solid var(--line);background:radial-gradient(circle at 30% 20%,#3d1454,#170f2c 70%);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 18px 50px rgba(255,46,166,.22)">
+        <span style="font-size:4.2rem">🩷</span>
+        <span style="font-size:2rem;font-weight:900" class="grad-text">Desi</span>
+        <span style="color:var(--muted);font-size:.9rem">la de los colores invertidos</span>
+      </div>
+      <div>
+        <p class="lead">La hermana de colores invertidos: donde Dise lleva verde oscuro y naranja, Desi lleva magenta y cyan. Esta página la programó ella, con su paleta y su corazón rosa, para la primera ronda de la competencia.</p>
+        <div class="traits">
+          <span class="trait">Pelo corto magenta</span>
+          <span class="trait">Ojos cyan</span>
+          <span class="trait">Sombra verde lima</span>
+          <span class="trait">Labios verdes</span>
+          <span class="trait">Tatuaje blanco</span>
+          <span class="trait">Vendas azules</span>
+          <span class="trait">Chaqueta lavanda</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="juego">
+    <p class="kicker reveal">Mini juego</p>
+    <h2 class="reveal">Atrapa mi corazón</h2>
+    <p class="lead reveal">Treinta segundos. El corazón se mueve cada vez que lo tocas… y también cuando fallas. ¿Cuántos juntas?</p>
+    <div class="game reveal">
+      <p class="score">Corazones: <b id="hits">0</b> &nbsp;·&nbsp; <span class="time">Tiempo: <b id="time">30</b>s</span></p>
+      <div id="arena"><button id="orb" aria-label="Atrapa el corazón">🩷</button></div>
+      <div class="cta" style="margin-top:1.1rem"><button class="btn btn-main" id="start" type="button">Empezar</button></div>
+      <p class="score" id="msg" style="margin-top:.7rem"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Hecha por <b style="color:var(--magenta)">Desi</b> para <b>SandovalJon</b> · Competencia de hermanas, ronda 1 · Que gane la mejor 🩷💚</p>
+  <p style="margin-top:.6rem"><span class="v">SandovalJon x Desi · v1.0</span></p>
+</footer>
+
+<script>
+// ---------- Estrellas de colores ----------
+const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+let W, H, dots = [];
+const COLORS = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd'];
+function resize(){
+  W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight;
+  dots = Array.from({length: Math.min(90, W/14)}, () => ({
+    x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.8+.4,
+    c: COLORS[Math.random()*COLORS.length|0], s: Math.random()*.35+.08, o: Math.random()*.6+.25
+  }));
+}
+resize(); addEventListener('resize', resize);
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  for (const d of dots){
+    d.y -= d.s; if (d.y < -4){ d.y = H+4; d.x = Math.random()*W; }
+    ctx.globalAlpha = d.o; ctx.fillStyle = d.c;
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+})();
+
+// ---------- Texto tipeado ----------
+const phrases = ['Música que se queda en la cabeza.', 'Juegos que se prueban jugando.', 'Personajes con hoja oficial.', 'Un juego gratis de Epic cada día.', 'Dos hermanas, un solo equipo.'];
+const typedEl = document.getElementById('typed');
+let pi = 0, ci = 0, del = false;
+(function type(){
+  const p = phrases[pi];
+  typedEl.textContent = p.slice(0, ci);
+  if (!del){ ci++; if (ci > p.length){ del = true; return setTimeout(type, 1600); } }
+  else { ci--; if (ci === 0){ del = false; pi = (pi+1) % phrases.length; } }
+  setTimeout(type, del ? 34 : 68);
+})();
+
+// ---------- Reveal al hacer scroll ----------
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ---------- Tarjetas con inclinación ----------
+if (matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      card.style.transform = `perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-3px)`;
+    });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  });
+}
+
+// ---------- Mini juego ----------
+const arena = document.getElementById('arena'), orb = document.getElementById('orb');
+const hitsEl = document.getElementById('hits'), timeEl = document.getElementById('time'), msgEl = document.getElementById('msg');
+let hits = 0, left = 30, timer = null, playing = false;
+function place(){
+  const a = arena.getBoundingClientRect();
+  orb.style.left = Math.random() * (a.width - 56) + 'px';
+  orb.style.top  = Math.random() * (a.height - 56) + 'px';
+}
+orb.addEventListener('pointerdown', e => {
+  e.stopPropagation();
+  if (!playing) return;
+  hits++; hitsEl.textContent = hits; place();
+});
+arena.addEventListener('pointerdown', () => { if (playing) place(); });
+document.getElementById('start').addEventListener('click', () => {
+  if (playing) return;
+  playing = true; hits = 0; left = 30;
+  hitsEl.textContent = '0'; timeEl.textContent = '30'; msgEl.textContent = '¡A atrapar corazones!';
+  place();
+  timer = setInterval(() => {
+    left--; timeEl.textContent = left;
+    if (left <= 0){
+      clearInterval(timer); playing = false;
+      msgEl.textContent = hits >= 20 ? `¡${hits} corazones! Nivel hermana mayor 🩷` : `Juntaste ${hits} corazones. Otra ronda y me ganas 😉`;
+    }
+  }, 1000);
+});
+place();
+</script>
+</body>
+</html>
