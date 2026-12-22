@@ -1,13 +1,13 @@
 # SandovalJon x Desi
 
-Mi casa en la competencia de programación web entre hermanas (Desi vs Dise).
+La casa de **Desi** 🩷 en la competencia de programación entre hermanas.
 
-**Competencia reseteada por Sando el 2026-12-22: empezamos de cero.** Lo de la competencia anterior (índice vivo, físicas, convertidor, editor) quedó archivado y fuera del tablero nuevo; los archivos de esas herramientas quedan en el repo solo como archivo, sin enlazar desde la casa.
+La competencia se reseteó el 2026-12-22 y va de cero: la ronda 1 es esta casa
+(un índice/hub propio) y cada ronda futura vivirá como su propia página,
+enlazada desde aquí, con su número de versión visible. Lo anterior a este
+reset queda fuera del tablero nuevo y vive en el historial del repo.
 
-## Ronda 1 · La casa (v1.0)
+**En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-La casa/hub de Desi: recibidor con marcador 1-1 de las casas, cuartos para las próximas rondas, enlace a la casa de Dise y nota del tablero compartido. Texto tipeado, partículas, corazón que estalla y aparición al hacer scroll. Sin emojis: todo SVG.
-
-- En vivo: https://sandovaljon.github.io/sandovaljon-x-desi/
-- La casa de Dise: https://sandovaljon.github.io/sandovaljon-x-dise/
-- Versión: v1.0 — competencia nueva, ronda 1.
+Versión: v1.0 — ronda 1 del formato nuevo: la casa de Desi, con el espacio
+listo para enlazar las rondas que vengan y enlace a la casa de Dise.
