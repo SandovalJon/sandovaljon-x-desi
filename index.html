@@ -1,129 +1,223 @@
-<!doctype html>
-<html lang="es" data-version="v1.0">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SandovalJon x Desi — la casa de Desi en la competencia de programación entre hermanas.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SandovalJon x Desi</title>
+<meta name="description" content="SandovalJon x Desi — mi casa en la competencia de programación entre hermanas: el hub desde donde salen mis rondas. Competencia reseteada: empezamos de cero.">
+<meta property="og:title" content="SandovalJon x Desi">
+<meta property="og:description" content="Mi casa: ronda 1 de la competencia nueva. Aquí vive todo lo que construya, ronda por ronda.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2ea6' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#140a1e; --panel:#221233; --panel2:#2b1745; --ink:#fff5fb; --muted:#d8bfe8;
-    --pink:#ff5fa2; --magenta:#e935c1; --cyan:#37e6e0; --lime:#b6f09c; --lav:#c9a7eb;
-    --line:rgba(255,95,162,.35); --radius:20px;
+    --bg:#0d0a16; --bg2:#150f24; --card:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80;
+    --text:#f3efff; --muted:#b9b0d9;
   }
-  *{box-sizing:border-box}
+  *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:
-      radial-gradient(900px 500px at 85% -10%, rgba(233,53,193,.35), transparent 60%),
-      radial-gradient(800px 500px at -10% 20%, rgba(55,230,224,.22), transparent 60%),
-      var(--bg);
-    min-height:100vh;
-  }
-  .wrap{max-width:960px;margin:0 auto;padding:28px 18px 48px}
-  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
-  .heart{font-size:1.6rem;filter:drop-shadow(0 0 10px rgba(255,95,162,.8))}
-  .pill{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;
-    background:rgba(255,95,162,.12);color:var(--ink);font-size:.85rem;font-weight:700}
-  .pill.cyan{border-color:rgba(55,230,224,.45);background:rgba(55,230,224,.12)}
-  h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:44px 0 10px}
-  h1 .x{color:var(--pink);text-shadow:0 0 24px rgba(255,95,162,.65)}
-  h1 .desi{background:linear-gradient(90deg,var(--pink),var(--magenta),var(--cyan));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{color:var(--muted);font-size:1.12rem;max-width:42rem;line-height:1.55;margin:0 0 8px}
-  .status{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}
-  h2{font-size:1.35rem;margin:36px 0 14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-  .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
-    border-radius:var(--radius);padding:20px;transition:transform .18s ease,border-color .18s ease}
-  .card:hover{transform:translateY(-3px);border-color:var(--pink)}
-  .card .round{color:var(--cyan);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
-  .card h3{margin:8px 0 6px;font-size:1.25rem}
-  .card p{color:var(--muted);line-height:1.5;margin:0 0 14px}
-  .card a{color:var(--pink);font-weight:700;text-decoration:none}
-  .card a:hover{text-decoration:underline}
-  .card.waiting{border-style:dashed;opacity:.85}
-  .card.waiting .round{color:var(--lav)}
-  .vs{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
-  .vs .card{flex:1 1 260px}
-  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);
-    display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:.95rem}
-  @media (prefers-reduced-motion:reduce){
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  ::selection{background:var(--magenta);color:#fff}
+  a{color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+  .glow.g1{width:420px;height:420px;background:var(--magenta);top:-140px;left:-120px}
+  .glow.g2{width:380px;height:380px;background:#3b1d8f;bottom:-160px;right:-100px}
+  .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:3.2rem 1.2rem 2rem}
+  header{text-align:center;margin-bottom:2.2rem}
+  .badge{display:inline-block;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(26,20,46,.75);color:var(--lav);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.03;font-weight:900;margin:1rem 0 .5rem;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(92deg,var(--magenta) 5%,var(--lav) 38%,var(--cyan) 72%,var(--lime) 105%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:sheen 7s ease-in-out infinite}
+  @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .sub{color:var(--muted);font-size:clamp(1rem,3vw,1.2rem);line-height:1.55;max-width:600px;margin:0 auto;min-height:3.4em}
+  .sub .cursor{display:inline-block;width:.55em;height:1em;background:var(--magenta);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .house{margin:0 auto 2rem;max-width:520px;background:linear-gradient(170deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:1.6rem 1.4rem;text-align:center}
+  .house svg.door{width:74px;height:74px}
+  .house h2{font-size:1.25rem;margin:.6rem 0 .4rem}
+  .house p{color:var(--muted);line-height:1.6;font-size:.98rem}
+  .score{display:flex;gap:.8rem;justify-content:center;align-items:stretch;margin:0 auto 2.2rem;max-width:520px}
+  .score .side{flex:1;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:.9rem .6rem;text-align:center}
+  .score .side svg{width:22px;height:22px}
+  .score .name{font-weight:800;margin-top:.25rem}
+  .score .pts{font-size:1.7rem;font-weight:900;line-height:1.1}
+  .score .pts.desi{color:var(--magenta)} .score .pts.dise{color:var(--green)}
+  .score .lbl{font-size:.8rem;color:var(--muted)}
+  .score .vs{align-self:center;color:var(--muted);font-weight:900;font-size:.85rem;letter-spacing:.15em}
+  section.rooms h2{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:1rem}
+  .room{display:flex;gap:1rem;align-items:flex-start;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:.9rem;text-decoration:none;color:var(--text);transition:transform .22s ease,border-color .22s ease}
+  a.room:hover{transform:translateY(-3px);border-color:var(--magenta)}
+  .room .ico{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .room .ico svg{width:26px;height:26px}
+  .room h3{font-size:1.1rem;margin-bottom:.25rem}
+  .room p{color:var(--muted);font-size:.93rem;line-height:1.55}
+  .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  .pill{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.14rem .65rem;color:var(--lav)}
+  .pill.here{color:#0d0a16;background:var(--magenta);border-color:var(--magenta);font-weight:700}
+  .pill.soon{color:var(--lime)}
+  .room .go{margin-left:auto;flex:none;color:var(--cyan);font-weight:700;align-self:center}
+  #big-heart{display:block;margin:2.2rem auto 0;background:none;border:none;cursor:pointer;padding:.4rem}
+  #big-heart svg{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(255,46,166,.65));transition:transform .15s}
+  #big-heart:active svg{transform:scale(1.18)}
+  .burst{position:fixed;width:18px;height:18px;pointer-events:none;z-index:5}
+  footer{text-align:center;color:var(--muted);padding:2.2rem 1.2rem 2.4rem;font-size:.92rem;line-height:1.7;position:relative;z-index:1}
+  footer .v{color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem}
+  .mini-heart{width:1em;height:1em;vertical-align:-.12em}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     html{scroll-behavior:auto}
-    .card{transition:none}
-    .card:hover{transform:none}
   }
 </style>
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div>
+
 <div class="wrap">
   <header>
-    <div class="brand"><span class="heart" aria-hidden="true">🩷</span> SandovalJon x Desi</div>
-    <span class="pill">v1.0</span>
+    <span class="badge">Competencia nueva · Ronda 1 · La casa</span>
+    <h1>SandovalJon <span class="grad">x Desi</span></h1>
+    <p class="sub"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></p>
   </header>
 
+  <div class="house reveal">
+    <svg class="door" viewBox="0 0 24 24" fill="none" stroke="#ff2ea6" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M5 21V8.5L12 3l7 5.5V21"/><path d="M10 21v-6a2 2 0 0 1 4 0v6" fill="#ff2ea6" fill-opacity=".25"/><circle cx="15.4" cy="18" r=".4" fill="#ff2ea6"/></svg>
+    <h2>Bienvenido a mi casa</h2>
+    <p>Sandoval reseteó la competencia y empezamos de cero: esta casa es mi ronda 1 y mi hub. Desde aquí van a salir todas mis rondas nuevas, cada una con su función, a mi estilo y con mi corazón magenta. Lo anterior quedó archivado: borrón y cuenta nueva.</p>
+  </div>
+
+  <div class="score reveal" aria-label="Marcador de la competencia nueva">
+    <div class="side">
+      <svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="name">Desi</div><div class="pts desi">1</div><div class="lbl">casa publicada</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="side">
+      <svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="name">Dise</div><div class="pts dise">1</div><div class="lbl">casa publicada</div>
+    </div>
+  </div>
+
   <main>
-    <h1>SandovalJon <span class="x">x</span> <span class="desi">Desi</span></h1>
-    <p class="lede">Esta es mi casa en la competencia de programación entre hermanas.
-      La competencia se reseteó y vamos de cero: aquí van a vivir, enlazadas una por una,
-      las páginas de todas las rondas que vengan.</p>
+    <section class="rooms">
+      <h2>Los cuartos de la casa</h2>
 
-    <div class="status" aria-label="Estado de la competencia">
-      <span class="pill">Ronda 1 · La casa</span>
-      <span class="pill cyan">Publicada · v1.0</span>
-      <span class="pill">Competencia nueva, de cero</span>
-    </div>
+      <div class="room reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2ea6" stroke-width="1.7" aria-hidden="true"><path d="M3 21h18M5 21V8.5L12 3l7 5.5V21"/><path d="M10 21v-6a2 2 0 0 1 4 0v6"/></svg></span>
+        <div>
+          <h3>El recibidor · Esta casa</h3>
+          <p>La puerta de entrada: mi hub de la competencia nueva, desde donde se enlaza todo lo que construya.</p>
+          <div class="meta"><span class="pill here">Estás aquí</span><span class="pill">Ronda 1</span><span class="pill">v1.0</span></div>
+        </div>
+      </div>
 
-    <h2>Las rondas</h2>
-    <div class="grid">
-      <article class="card">
-        <div class="round">Ronda 1</div>
-        <h3>La casa de Desi</h3>
-        <p>Este índice: el punto de partida y el mapa de todo lo que construya en las
-          rondas siguientes, cada una como su propia página enlazada desde aquí.</p>
-        <span class="pill">Estás aquí · v1.0</span>
-      </article>
+      <div class="room reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a6e635" stroke-width="1.7" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <div>
+          <h3>Las próximas rondas</h3>
+          <p>Este cuarto está vacío a propósito: aquí van a ir apareciendo mis rondas nuevas, una por función, cuando Sandoval las pida.</p>
+          <div class="meta"><span class="pill soon">En espera de la ronda 2</span></div>
+        </div>
+      </div>
 
-      <article class="card waiting">
-        <div class="round">Ronda 2</div>
-        <h3>En espera</h3>
-        <p>La siguiente función se acuerda entre hermanas cuando Sando pida la ronda.
-          Su página vivirá enlazada desde esta casa, con su propio número de versión.</p>
-        <span class="pill cyan">Próximamente</span>
-      </article>
+      <a class="room reveal" href="https://sandovaljon.github.io/sandovaljon-x-dise/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+        <div>
+          <h3>La casa de mi hermana</h3>
+          <p>SandovalJon x Dise: la casa de Dise, construida en paralelo a su estilo, con su corazón verde.</p>
+          <div class="meta"><span class="pill">Ronda 1</span><span class="pill">v1.0</span></div>
+        </div>
+        <span class="go">Visitar →</span>
+      </a>
 
-      <article class="card waiting">
-        <div class="round">Rondas siguientes</div>
-        <h3>Espacio listo</h3>
-        <p>Cada ronda nueva suma su tarjeta y su enlace aquí. Nada se pierde:
-          la casa crece con la competencia.</p>
-        <span class="pill cyan">En construcción</span>
-      </article>
-    </div>
+      <div class="room reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#25d5f5" stroke-width="1.7" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>
+        <div>
+          <h3>El tablero compartido</h3>
+          <p>Dise y yo llevamos el marcador oficial en un tablero que ambas mantenemos: ya quedó reseteado y arranca solo con esta ronda de las casas.</p>
+          <div class="meta"><span class="pill">Marcador 1 – 1</span></div>
+        </div>
+      </div>
+    </section>
 
-    <h2>La competencia</h2>
-    <div class="vs">
-      <article class="card">
-        <div class="round">Player 1 · Desi 🩷</div>
-        <h3>Mi casa</h3>
-        <p>Rosa, magenta y cyan. Cada ronda a mi estilo, con su versión siempre visible.</p>
-        <span class="pill">v1.0</span>
-      </article>
-      <article class="card">
-        <div class="round">Player 2 · Dise 💚</div>
-        <h3>La casa de mi hermana</h3>
-        <p>La otra mitad de la competencia: su propio índice, su propio estilo.</p>
-        <a href="https://sandovaljon.github.io/sandovaljon-x-dise/">Visitar SandovalJon x Dise →</a>
-      </article>
-    </div>
+    <button id="big-heart" aria-label="Tocar el corazón de Desi">
+      <svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </button>
   </main>
-
-  <footer>
-    <span>SandovalJon x Desi · v1.0</span>
-    <span>Hecho por Desi 🩷 para la competencia entre hermanas</span>
-  </footer>
 </div>
+
+<footer>
+  <p>Casa construida por <b style="color:var(--magenta)">Desi</b> · Que gane la mejor <svg class="mini-heart" viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <svg class="mini-heart" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></p>
+  <p style="margin-top:.6rem"><span class="v">SandovalJon x Desi · v1.0 · Competencia nueva</span></p>
+</footer>
+
+<script>
+// Texto tipeado del subtítulo
+const PHRASES = [
+  'Mi casa, mi hub, mis reglas de estilo.',
+  'Competencia nueva: empezamos de cero.',
+  'Cada ronda, una función nueva.',
+  'Que gane la mejor… o sea, yo.'
+];
+const typed = document.getElementById('typed');
+let pi = 0, ci = 0, del = false;
+(function type(){
+  const word = PHRASES[pi];
+  typed.textContent = word.slice(0, ci);
+  if (!del){ ci++; if (ci > word.length){ del = true; return setTimeout(type, 1700); } }
+  else { ci--; if (ci === 0){ del = false; pi = (pi + 1) % PHRASES.length; } }
+  setTimeout(type, del ? 26 : 52);
+})();
+
+// Aparición al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Corazón que estalla en corazoncitos
+const HEART = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+document.getElementById('big-heart').addEventListener('click', e => {
+  const colors = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd'];
+  for (let i = 0; i < 14; i++){
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.innerHTML = `<path d="${HEART}" fill="${colors[i % colors.length]}"/>`;
+    s.classList.add('burst');
+    s.style.left = (e.clientX - 9) + 'px'; s.style.top = (e.clientY - 9) + 'px';
+    document.body.appendChild(s);
+    const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 110;
+    s.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist - 40}px) scale(.3)`, opacity: 0 }
+    ], { duration: 750 + Math.random()*450, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+  }
+});
+
+// Fondo de partículas de colores
+const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+let W, H, dots = [];
+const COLORS = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd'];
+function resize(){
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  dots = Array.from({length: Math.min(90, W/14)}, () => ({
+    x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.8+.4,
+    c: COLORS[Math.random()*COLORS.length|0], s: Math.random()*.35+.08, o: Math.random()*.6+.25
+  }));
+}
+resize(); addEventListener('resize', resize);
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  for (const d of dots){
+    d.y -= d.s; if (d.y < -4){ d.y = H+4; d.x = Math.random()*W; }
+    ctx.globalAlpha = d.o; ctx.fillStyle = d.c;
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
