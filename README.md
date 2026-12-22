@@ -6,4 +6,4 @@ Un solo `index.html`, sin dependencias: portada con partículas de colores y tex
 
 **En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-Versión: v4.1 — ronda 3 por FUNCIÓN (aclaración de Sando): la entrada de Desi es un simulador de físicas interactivo en fisicas.html (gravedad, rebote, fricción, agarrar/lanzar, lluvia, explosión, HUD con FPS/energía); el índice conserva la piel arcade y enlaza cada ronda.
+Versión: v4.2 — ronda 3 por función, sin repetir con Dise (ella se quedó físicas): la entrada de Desi es el Convertidor Total en convertidor.html — 11 categorías (longitud, peso, temperatura, volumen, velocidad, área, tiempo, datos, presión, energía y moneda con tasas en vivo de open.er-api.com y respaldo), intercambiar, copiar e historial local. El simulador de físicas queda en fisicas.html como extra fuera de la ronda.
