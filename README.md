@@ -6,4 +6,4 @@ Un solo `index.html`, sin dependencias: portada con partículas de colores y tex
 
 **En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-Versión: v4.0 — ronda 3 arcade retro-futurista: el mismo índice vivo (API de GitHub, buscador, marcador, estado en vivo) con piel arcade —fuente Press Start 2P/VT323, rejilla neón en perspectiva, sol retro, scanlines CRT, INSERT COIN y secciones por ronda 1–3—. Sin emojis: todo SVG y glifos de texto.
+Versión: v4.1 — ronda 3 por FUNCIÓN (aclaración de Sando): la entrada de Desi es un simulador de físicas interactivo en fisicas.html (gravedad, rebote, fricción, agarrar/lanzar, lluvia, explosión, HUD con FPS/energía); el índice conserva la piel arcade y enlaza cada ronda.
