@@ -6,4 +6,4 @@ Un solo `index.html`, sin dependencias: portada con partículas de colores y tex
 
 **En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-Versión: v4.2 — ronda 3 por función, sin repetir con Dise (ella se quedó físicas): la entrada de Desi es el Convertidor Total en convertidor.html — 11 categorías (longitud, peso, temperatura, volumen, velocidad, área, tiempo, datos, presión, energía y moneda con tasas en vivo de open.er-api.com y respaldo), intercambiar, copiar e historial local. El simulador de físicas queda en fisicas.html como extra fuera de la ronda.
+Versión: v4.3 — ronda 4 por función: Editor de Imágenes de Desi en editor.html (subir/arrastrar, filtros y efectos, girar/voltear, formatos de salida con recorte centrado, marco, texto arrastrable, ver original y descarga PNG/JPG a resolución completa); entrada agregada al índice.

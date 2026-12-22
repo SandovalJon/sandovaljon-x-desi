@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor de Imágenes · SandovalJon x Desi</title>
+<meta name="description" content="Ronda 4 de Desi en la competencia: un editor creativo de imágenes — sube, ajusta filtros, gira, recorta por formato, agrega texto y marco, y descarga.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2ea6' d='M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5L19 18H5l3.5-4.5z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d0a16; --panel:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80;
+    --text:#f3efff; --muted:#b9b0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .wrap{max-width:980px;margin:0 auto;padding:1.4rem 1.1rem 2.5rem}
+  header{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.1rem}
+  header .back{color:var(--cyan);text-decoration:none;font-weight:700}
+  header h1{font-size:1.3rem;font-weight:900}
+  header h1 .grad{background:linear-gradient(92deg,var(--magenta),var(--cyan),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header .tag{margin-left:auto;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem}
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start}
+  @media (max-width:820px){ .layout{grid-template-columns:1fr} }
+  #drop{background:#150f24;border:2px dashed var(--line);border-radius:20px;min-height:340px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  #drop.over{border-color:var(--magenta)}
+  #drop .empty{text-align:center;color:var(--muted);padding:2rem 1.2rem;line-height:1.6}
+  #drop .empty b{color:var(--text)}
+  canvas#view{max-width:100%;max-height:62vh;display:none;border-radius:8px}
+  .side{display:flex;flex-direction:column;gap:1rem}
+  .box{background:linear-gradient(160deg,var(--panel),#150f24);border:1px solid var(--line);border-radius:16px;padding:1rem}
+  .box h2{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:.7rem}
+  .ctl{display:flex;flex-direction:column;gap:.2rem;font-size:.8rem;color:var(--muted);margin-bottom:.55rem}
+  .ctl output{color:var(--text);font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--magenta)}
+  input[type=text]{font:inherit;font-size:.95rem;color:var(--text);background:#0d0a16;border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%}
+  input[type=color]{width:44px;height:32px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px;cursor:pointer}
+  .rowflex{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+  button,.filebtn{font:inherit;font-size:.85rem;font-weight:700;color:var(--text);background:#1d1140;border:1px solid var(--line);border-radius:999px;padding:.42rem .85rem;cursor:pointer;display:inline-block}
+  button:hover,.filebtn:hover{border-color:var(--magenta)}
+  button.on{border-color:var(--lime);color:var(--lime)}
+  button.primary{background:var(--magenta);border-color:var(--magenta);color:#fff;width:100%;padding:.7rem;font-size:1rem}
+  button.primary:hover{filter:brightness(1.12)}
+  .hint{font-size:.78rem;color:var(--muted);line-height:1.5}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:1.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="./">← Índice</a>
+    <h1>Editor de Imágenes · <span class="grad">SandovalJon x Desi</span></h1>
+    <span class="tag">Ronda 4 · Función: editor de imágenes</span>
+  </header>
+
+  <div class="layout">
+    <div id="drop">
+      <div class="empty" id="empty">
+        <p><b>Arrastra una imagen aquí</b> o usa el botón «Subir imagen».</p>
+        <p>También puedes empezar con la imagen de ejemplo.</p>
+      </div>
+      <canvas id="view" width="800" height="600"></canvas>
+    </div>
+
+    <div class="side">
+      <div class="box">
+        <h2>Imagen</h2>
+        <div class="rowflex">
+          <label class="filebtn" for="file">Subir imagen</label>
+          <input type="file" id="file" accept="image/*" hidden>
+          <button id="sample">Usar ejemplo</button>
+          <button id="reset">Reiniciar todo</button>
+        </div>
+        <div class="rowflex" style="margin-top:.6rem">
+          <button id="rot">Girar 90°</button>
+          <button id="fliph">Voltear ↔</button>
+          <button id="flipv">Voltear ↕</button>
+          <button id="hold">Mantén: ver original</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Filtros</h2>
+        <label class="ctl">Brillo <output id="o-br">100%</output><input type="range" id="br" min="0" max="200" value="100"></label>
+        <label class="ctl">Contraste <output id="o-ct">100%</output><input type="range" id="ct" min="0" max="200" value="100"></label>
+        <label class="ctl">Saturación <output id="o-st">100%</output><input type="range" id="st" min="0" max="300" value="100"></label>
+        <label class="ctl">Tono (hue) <output id="o-hu">0°</output><input type="range" id="hu" min="0" max="360" value="0"></label>
+        <label class="ctl">Desenfoque <output id="o-bl">0 px</output><input type="range" id="bl" min="0" max="10" step="0.5" value="0"></label>
+        <div class="rowflex">
+          <button data-fx="none" class="on">Normal</button>
+          <button data-fx="gray">B/N</button>
+          <button data-fx="sepia">Sepia</button>
+          <button data-fx="invert">Negativo</button>
+          <button data-fx="vivid">Vívido</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>Formato de salida</h2>
+        <div class="rowflex" id="aspects">
+          <button data-ar="free" class="on">Libre</button>
+          <button data-ar="1">1:1</button>
+          <button data-ar="0.8">4:5</button>
+          <button data-ar="0.5625">9:16</button>
+          <button data-ar="1.7778">16:9</button>
+          <button data-ar="1.5">3:2</button>
+        </div>
+        <label class="ctl" style="margin-top:.7rem">Marco (ancho) <output id="o-bw">0 px</output><input type="range" id="bw" min="0" max="60" value="0"></label>
+        <div class="rowflex"><span class="hint">Color del marco</span><input type="color" id="bc" value="#ff2ea6"></div>
+      </div>
+
+      <div class="box">
+        <h2>Texto</h2>
+        <input type="text" id="txt" placeholder="Escribe un texto para la imagen…" maxlength="60">
+        <label class="ctl" style="margin-top:.6rem">Tamaño <output id="o-ts">48 px</output><input type="range" id="ts" min="14" max="140" value="48"></label>
+        <div class="rowflex">
+          <span class="hint">Color</span><input type="color" id="tc" value="#ffffff">
+          <button id="tbold">Negrita</button>
+        </div>
+        <p class="hint" style="margin-top:.5rem">Arrastra el texto sobre la imagen para moverlo.</p>
+      </div>
+
+      <div class="box">
+        <button class="primary" id="download">Descargar PNG</button>
+        <div class="rowflex" style="margin-top:.6rem">
+          <button id="dl-jpg" style="flex:1">Descargar JPG</button>
+        </div>
+        <p class="hint" style="margin-top:.6rem">Todo se procesa en tu navegador: tu imagen no sale de aquí.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Editor de Imágenes v1.0 · Hecho por Desi para la competencia SandovalJon x Desi</footer>
+</div>
+
+<script>
+const view = document.getElementById('view');
+const vctx = view.getContext('2d');
+const drop = document.getElementById('drop');
+const S = {
+  img: null, br:100, ct:100, st:100, hu:0, bl:0, fx:'none',
+  rot:0, fh:1, fv:1, ar:0, bw:0, bc:'#ff2ea6',
+  txt:'', ts:48, tc:'#ffffff', tbold:false, tx:0.5, ty:0.88
+};
+let showOriginal = false;
+
+function filterStr(){
+  let f = `brightness(${S.br}%) contrast(${S.ct}%) saturate(${S.st}%) hue-rotate(${S.hu}deg) blur(${S.bl}px)`;
+  if (S.fx === 'gray') f += ' grayscale(100%)';
+  if (S.fx === 'sepia') f += ' sepia(80%)';
+  if (S.fx === 'invert') f += ' invert(100%)';
+  if (S.fx === 'vivid') f += ' saturate(180%) contrast(112%)';
+  return f;
+}
+function render(target, scaleTo){
+  if (!S.img) return null;
+  const img = S.img;
+  const quarter = ((S.rot % 180) + 180) % 180 !== 0;
+  let iw = quarter ? img.naturalHeight : img.naturalWidth;
+  let ih = quarter ? img.naturalWidth : img.naturalHeight;
+  // Recorte por formato (centrado)
+  if (S.ar){
+    if (iw / ih > S.ar) iw = Math.round(ih * S.ar); else ih = Math.round(iw / S.ar);
+  }
+  const out = target || document.createElement('canvas');
+  const maxSide = scaleTo || 1400;
+  const sc = Math.min(1, maxSide / Math.max(iw, ih));
+  out.width = Math.max(2, Math.round(iw * sc));
+  out.height = Math.max(2, Math.round(ih * sc));
+  const c = out.getContext('2d');
+  c.save();
+  c.filter = showOriginal ? 'none' : filterStr();
+  // Ajuste «cover»: escala para llenar el marco y recorta el centro
+  const frameW = quarter ? img.naturalHeight : img.naturalWidth;
+  const frameH = quarter ? img.naturalWidth : img.naturalHeight;
+  const s = Math.max(out.width / frameW, out.height / frameH);
+  c.translate(out.width/2, out.height/2);
+  c.rotate(S.rot * Math.PI/180);
+  c.scale(S.fh, S.fv);
+  c.drawImage(img, -img.naturalWidth*s/2, -img.naturalHeight*s/2, img.naturalWidth*s, img.naturalHeight*s);
+  c.restore();
+  // Marco
+  if (S.bw > 0 && !showOriginal){
+    c.strokeStyle = S.bc;
+    c.lineWidth = S.bw * sc * 2;
+    c.strokeRect(0, 0, out.width, out.height);
+  }
+  // Texto
+  if (S.txt && !showOriginal){
+    const px = Math.max(10, S.ts * (out.width / iw));
+    c.font = `${S.tbold ? '900' : '600'} ${px}px "Segoe UI", sans-serif`;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const x = S.tx * out.width, y = S.ty * out.height;
+    c.lineWidth = Math.max(2, px / 8);
+    c.strokeStyle = 'rgba(0,0,0,.55)';
+    c.strokeText(S.txt, x, y);
+    c.fillStyle = S.tc;
+    c.fillText(S.txt, x, y);
+  }
+  return out;
+}
+function drawPreview(){
+  if (!S.img) return;
+  render(view, 1000);
+  view.style.display = 'block';
+  document.getElementById('empty').style.display = 'none';
+}
+function loadImage(src){
+  const img = new Image();
+  img.onload = () => { S.img = img; drawPreview(); };
+  img.src = src;
+}
+document.getElementById('file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (f) loadImage(URL.createObjectURL(f));
+});
+['dragover','dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault();
+  drop.classList.toggle('over', ev === 'dragover');
+  if (ev === 'drop'){
+    const f = e.dataTransfer.files[0];
+    if (f && f.type.startsWith('image/')) loadImage(URL.createObjectURL(f));
+  }
+}));
+document.getElementById('sample').addEventListener('click', () => {
+  const c = document.createElement('canvas'); c.width = 900; c.height = 620;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 900, 620);
+  grad.addColorStop(0, '#3b1d8f'); grad.addColorStop(.55, '#ff2ea6'); grad.addColorStop(1, '#25d5f5');
+  g.fillStyle = grad; g.fillRect(0, 0, 900, 620);
+  g.fillStyle = '#fde047'; g.beginPath(); g.arc(700, 130, 62, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  g.beginPath(); g.arc(220, 430, 90, 0, 7); g.arc(340, 450, 66, 0, 7); g.arc(120, 455, 58, 0, 7); g.fill();
+  g.fillStyle = '#0d0a16';
+  for (let x = 0; x < 900; x += 60){ g.beginPath(); g.moveTo(x, 620); g.lineTo(x + 30, 500); g.lineTo(x + 60, 620); g.fill(); }
+  loadImage(c.toDataURL());
+});
+const bind = (id, out, key, fmt) => {
+  document.getElementById(id).addEventListener('input', e => {
+    S[key] = parseFloat(e.target.value);
+    document.getElementById(out).textContent = fmt(S[key]);
+    drawPreview();
+  });
+};
+bind('br','o-br','br', v => v + '%'); bind('ct','o-ct','ct', v => v + '%');
+bind('st','o-st','st', v => v + '%'); bind('hu','o-hu','hu', v => v + '°');
+bind('bl','o-bl','bl', v => v + ' px'); bind('bw','o-bw','bw', v => v + ' px');
+bind('ts','o-ts','ts', v => v + ' px');
+document.querySelectorAll('[data-fx]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-fx]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); S.fx = b.dataset.fx; drawPreview();
+}));
+document.querySelectorAll('[data-ar]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-ar]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); S.ar = b.dataset.ar === 'free' ? 0 : parseFloat(b.dataset.ar); drawPreview();
+}));
+document.getElementById('rot').addEventListener('click', () => { S.rot = (S.rot + 90) % 360; drawPreview(); });
+document.getElementById('fliph').addEventListener('click', () => { S.fh *= -1; drawPreview(); });
+document.getElementById('flipv').addEventListener('click', () => { S.fv *= -1; drawPreview(); });
+document.getElementById('bc').addEventListener('input', e => { S.bc = e.target.value; drawPreview(); });
+document.getElementById('tc').addEventListener('input', e => { S.tc = e.target.value; drawPreview(); });
+document.getElementById('txt').addEventListener('input', e => { S.txt = e.target.value; drawPreview(); });
+document.getElementById('tbold').addEventListener('click', e => { S.tbold = !S.tbold; e.target.classList.toggle('on', S.tbold); drawPreview(); });
+const hold = document.getElementById('hold');
+hold.addEventListener('pointerdown', () => { showOriginal = true; drawPreview(); });
+addEventListener('pointerup', () => { if (showOriginal){ showOriginal = false; drawPreview(); } });
+document.getElementById('reset').addEventListener('click', () => location.reload());
+// Arrastrar el texto sobre la vista
+let draggingText = false;
+view.addEventListener('pointerdown', e => {
+  if (!S.txt) return;
+  const r = view.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (Math.abs(x - S.tx) < 0.35 && Math.abs(y - S.ty) < 0.12) draggingText = true;
+});
+view.addEventListener('pointermove', e => {
+  if (!draggingText) return;
+  const r = view.getBoundingClientRect();
+  S.tx = Math.min(0.95, Math.max(0.05, (e.clientX - r.left) / r.width));
+  S.ty = Math.min(0.97, Math.max(0.03, (e.clientY - r.top) / r.height));
+  drawPreview();
+});
+addEventListener('pointerup', () => draggingText = false);
+function download(type){
+  if (!S.img) return;
+  const full = render(document.createElement('canvas'), 4000);
+  full.toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sandovaljon-x-desi-editada.' + (type === 'jpeg' ? 'jpg' : 'png');
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/' + type, 0.92);
+}
+document.getElementById('download').addEventListener('click', () => download('png'));
+document.getElementById('dl-jpg').addEventListener('click', () => download('jpeg'));
+</script>
+</body>
+</html>
