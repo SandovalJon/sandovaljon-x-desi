@@ -4,89 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SandovalJon x Desi</title>
-<meta name="description" content="SandovalJon x Desi — ronda 3 arcade retro-futurista: el índice vivo de la competencia de programación entre hermanas, con datos en vivo desde GitHub.">
+<meta name="description" content="SandovalJon x Desi — mi casa en la competencia de programación entre hermanas: el hub desde donde salen mis rondas. Competencia reseteada: empezamos de cero.">
 <meta property="og:title" content="SandovalJon x Desi">
-<meta property="og:description" content="Ronda 3 · Por función — las páginas de Desi y Dise, ronda por ronda, con datos en vivo.">
+<meta property="og:description" content="Mi casa: ronda 1 de la competencia nueva. Aquí vive todo lo que construya, ronda por ronda.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2ea6' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#07030f; --bg2:#0e0620; --card:#140a2c; --line:#3b1d8f;
-    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80; --yellow:#fde047;
+    --bg:#0d0a16; --bg2:#150f24; --card:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80;
     --text:#f3efff; --muted:#b9b0d9;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:"VT323",ui-monospace,monospace;overflow-x:hidden;font-size:20px}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
   ::selection{background:var(--magenta);color:#fff}
   a{color:var(--cyan)}
-  :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
   #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-  .grid-floor{position:fixed;left:-25%;right:-25%;bottom:-6%;height:42vh;z-index:0;pointer-events:none;
-    background:
-      linear-gradient(transparent 0%, rgba(7,3,15,.0) 0%),
-      repeating-linear-gradient(90deg, rgba(255,46,166,.35) 0 2px, transparent 2px 64px),
-      repeating-linear-gradient(0deg, rgba(37,213,245,.30) 0 2px, transparent 2px 42px);
-    transform:perspective(340px) rotateX(62deg);transform-origin:bottom;
-    animation:gridmove 1.6s linear infinite;
-    -webkit-mask-image:linear-gradient(to top, #000 55%, transparent 98%);mask-image:linear-gradient(to top, #000 55%, transparent 98%)}
-  @keyframes gridmove{to{background-position:0 0,0 42px}}
-  .scanlines{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.16;
-    background:repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 1px, transparent 1px 3px)}
-  .sun{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:300px;height:300px;border-radius:50%;z-index:0;pointer-events:none;opacity:.5;
-    background:linear-gradient(180deg,var(--yellow),var(--magenta) 60%,#7c3aed);
-    -webkit-mask-image:repeating-linear-gradient(0deg,#000 0 26px,transparent 26px 32px);mask-image:repeating-linear-gradient(0deg,#000 0 26px,transparent 26px 32px)}
-  .wrap{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:3rem 1.2rem 2rem}
-  header{text-align:center;margin-bottom:1.6rem}
-  .badge{display:inline-block;padding:.45rem 1rem;border:2px solid var(--cyan);color:var(--cyan);font-family:"Press Start 2P",monospace;font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 14px rgba(37,213,245,.45), inset 0 0 10px rgba(37,213,245,.25);background:rgba(7,3,15,.7)}
-  h1{font-family:"Press Start 2P",monospace;font-size:clamp(1.5rem,6.4vw,2.7rem);line-height:1.5;margin:1.4rem 0 .8rem;color:#fff;
-    text-shadow:3px 3px 0 var(--magenta), -2px -2px 0 rgba(37,213,245,.85), 0 0 26px rgba(255,46,166,.55)}
-  h1 .x{color:var(--lime);text-shadow:3px 3px 0 #365314, 0 0 22px rgba(166,230,53,.6)}
-  .sub{color:var(--muted);font-size:1.25rem;line-height:1.45;max-width:600px;margin:0 auto}
-  .coin{margin-top:1.1rem;font-family:"Press Start 2P",monospace;font-size:.6rem;color:var(--yellow);letter-spacing:.15em;animation:blink 1.1s steps(2,start) infinite;text-shadow:0 0 12px rgba(253,224,71,.8)}
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+  .glow.g1{width:420px;height:420px;background:var(--magenta);top:-140px;left:-120px}
+  .glow.g2{width:380px;height:380px;background:#3b1d8f;bottom:-160px;right:-100px}
+  .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:3.2rem 1.2rem 2rem}
+  header{text-align:center;margin-bottom:2.2rem}
+  .badge{display:inline-block;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(26,20,46,.75);color:var(--lav);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.03;font-weight:900;margin:1rem 0 .5rem;letter-spacing:-.01em}
+  h1 .grad{background:linear-gradient(92deg,var(--magenta) 5%,var(--lav) 38%,var(--cyan) 72%,var(--lime) 105%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:sheen 7s ease-in-out infinite}
+  @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .sub{color:var(--muted);font-size:clamp(1rem,3vw,1.2rem);line-height:1.55;max-width:600px;margin:0 auto;min-height:3.4em}
+  .sub .cursor{display:inline-block;width:.55em;height:1em;background:var(--magenta);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(2,start) infinite}
   @keyframes blink{50%{opacity:0}}
-  .score{display:flex;gap:.8rem;justify-content:center;align-items:stretch;margin:1.8rem auto 0;max-width:540px}
-  .score .side{flex:1;background:rgba(20,10,44,.88);border:2px solid var(--line);padding:.9rem .6rem;text-align:center;box-shadow:0 0 0 2px #000, 0 0 18px rgba(59,29,143,.6)}
-  .score .side.desi{border-color:var(--magenta)} .score .side.dise{border-color:var(--green)}
+  .house{margin:0 auto 2rem;max-width:520px;background:linear-gradient(170deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:1.6rem 1.4rem;text-align:center}
+  .house svg.door{width:74px;height:74px}
+  .house h2{font-size:1.25rem;margin:.6rem 0 .4rem}
+  .house p{color:var(--muted);line-height:1.6;font-size:.98rem}
+  .score{display:flex;gap:.8rem;justify-content:center;align-items:stretch;margin:0 auto 2.2rem;max-width:520px}
+  .score .side{flex:1;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:.9rem .6rem;text-align:center}
   .score .side svg{width:22px;height:22px}
-  .score .name{font-family:"Press Start 2P",monospace;font-size:.6rem;margin-top:.4rem;letter-spacing:.08em}
-  .score .pts{font-family:"Press Start 2P",monospace;font-size:1.5rem;line-height:1.3}
-  .score .pts.desi{color:var(--magenta);text-shadow:0 0 14px rgba(255,46,166,.8)} .score .pts.dise{color:var(--green);text-shadow:0 0 14px rgba(74,222,128,.8)}
-  .score .lbl{font-size:.95rem;color:var(--muted)}
-  .score .vs{align-self:center;color:var(--yellow);font-family:"Press Start 2P",monospace;font-size:.7rem}
-  .tools{display:flex;gap:.6rem;margin:2rem 0 .4rem}
-  .search{flex:1;display:flex;align-items:center;gap:.55rem;background:rgba(20,10,44,.9);border:2px solid var(--line);padding:.55rem 1rem;box-shadow:0 0 0 2px #000}
-  .search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 2px #000, 0 0 16px rgba(37,213,245,.5)}
-  .search svg{width:17px;height:17px;flex:none;stroke:var(--muted)}
-  .search input{flex:1;background:none;border:none;color:var(--text);font-family:inherit;font-size:1.15rem;outline:none;min-width:0}
-  .search input::placeholder{color:var(--muted)}
-  .search kbd{flex:none;font-family:"Press Start 2P",monospace;font-size:.55rem;color:var(--muted);border:1px solid var(--line);padding:.25rem .4rem}
-  .round{margin-top:2rem}
-  .round h2{font-family:"Press Start 2P",monospace;font-size:.68rem;letter-spacing:.1em;color:var(--lime);margin-bottom:1rem;text-shadow:0 0 12px rgba(166,230,53,.55)}
-  .round h2::before{content:"▸ "}
-  .entry{display:flex;gap:1rem;align-items:flex-start;background:rgba(20,10,44,.92);border:2px solid var(--line);padding:1.1rem 1.2rem;margin-bottom:.9rem;text-decoration:none;color:var(--text);box-shadow:0 0 0 2px #000;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-  a.entry:hover{border-color:var(--magenta);box-shadow:0 0 0 2px #000, 0 0 20px rgba(255,46,166,.45)}
-  .entry .ico{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:2px solid var(--line)}
-  .entry .ico svg{width:26px;height:26px}
-  .entry h3{font-family:"Press Start 2P",monospace;font-size:.78rem;line-height:1.6;margin-bottom:.35rem}
-  .entry p{color:var(--muted);font-size:1.08rem;line-height:1.4}
-  .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}
-  .pill{font-size:.95rem;border:1px solid var(--line);padding:.05rem .6rem;color:var(--lav);display:inline-flex;align-items:center;gap:.35rem}
+  .score .name{font-weight:800;margin-top:.25rem}
+  .score .pts{font-size:1.7rem;font-weight:900;line-height:1.1}
+  .score .pts.desi{color:var(--magenta)} .score .pts.dise{color:var(--green)}
+  .score .lbl{font-size:.8rem;color:var(--muted)}
+  .score .vs{align-self:center;color:var(--muted);font-weight:900;font-size:.85rem;letter-spacing:.15em}
+  section.rooms h2{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:1rem}
+  .room{display:flex;gap:1rem;align-items:flex-start;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:.9rem;text-decoration:none;color:var(--text);transition:transform .22s ease,border-color .22s ease}
+  a.room:hover{transform:translateY(-3px);border-color:var(--magenta)}
+  .room .ico{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .room .ico svg{width:26px;height:26px}
+  .room h3{font-size:1.1rem;margin-bottom:.25rem}
+  .room p{color:var(--muted);font-size:.93rem;line-height:1.55}
+  .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  .pill{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.14rem .65rem;color:var(--lav)}
   .pill.here{color:#0d0a16;background:var(--magenta);border-color:var(--magenta);font-weight:700}
-  .dot{width:8px;height:8px;background:var(--muted);display:inline-block}
-  .dot.on{background:var(--lime);box-shadow:0 0 9px var(--lime)}
-  .entry .side-links{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:.45rem;align-self:center}
-  .entry .repo{font-size:.95rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:.15rem .7rem;text-align:center}
-  .entry .repo:hover{color:var(--cyan);border-color:var(--cyan)}
-  .entry .go{color:var(--cyan);font-family:"Press Start 2P",monospace;font-size:.55rem;text-align:center}
-  .skel{border:2px solid var(--line);background:linear-gradient(100deg,var(--card) 40%,#241a45 50%,var(--card) 60%);background-size:200% 100%;animation:sk 1.2s linear infinite;height:104px;margin-bottom:.9rem}
-  @keyframes sk{to{background-position:-200% 0}}
-  .empty{color:var(--muted);text-align:center;padding:1.4rem;border:2px dashed var(--line);font-size:1.1rem}
-  footer{text-align:center;color:var(--muted);padding:2.2rem 1.2rem 2.6rem;font-size:1.05rem;line-height:1.6;position:relative;z-index:1}
-  footer .v{color:var(--lav);border:1px solid var(--line);padding:.1rem .7rem;font-size:.95rem}
+  .pill.soon{color:var(--lime)}
+  .room .go{margin-left:auto;flex:none;color:var(--cyan);font-weight:700;align-self:center}
+  #big-heart{display:block;margin:2.2rem auto 0;background:none;border:none;cursor:pointer;padding:.4rem}
+  #big-heart svg{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(255,46,166,.65));transition:transform .15s}
+  #big-heart:active svg{transform:scale(1.18)}
+  .burst{position:fixed;width:18px;height:18px;pointer-events:none;z-index:5}
+  footer{text-align:center;color:var(--muted);padding:2.2rem 1.2rem 2.4rem;font-size:.92rem;line-height:1.7;position:relative;z-index:1}
+  footer .v{color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem}
   .mini-heart{width:1em;height:1em;vertical-align:-.12em}
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
   .reveal.on{opacity:1;transform:none}
@@ -98,191 +75,136 @@
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-<div class="sun" aria-hidden="true"></div>
-<div class="grid-floor" aria-hidden="true"></div>
-<div class="scanlines" aria-hidden="true"></div>
+<div class="glow g1"></div><div class="glow g2"></div>
 
 <div class="wrap">
   <header>
-    <span class="badge">Ronda 3 · Por función</span>
-    <h1>SandovalJon <span class="x">x</span> Desi</h1>
-    <p class="sub">El «Mis páginas» de la competencia en modo arcade: las páginas de cada ronda con sus datos reales desde GitHub. Player 1: Desi. Player 2: Dise. Que gane la mejor.</p>
-    <p class="coin">★ INSERT COIN ★</p>
-    <div class="score" aria-label="Marcador de rondas publicadas">
-      <div class="side desi">
-        <svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <div class="name">P1 · DESI</div><div class="pts desi" id="pts-desi">–</div><div class="lbl">rondas</div>
-      </div>
-      <div class="vs">VS</div>
-      <div class="side dise">
-        <svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <div class="name">P2 · DISE</div><div class="pts dise" id="pts-dise">–</div><div class="lbl">rondas</div>
-      </div>
-    </div>
+    <span class="badge">Competencia nueva · Ronda 1 · La casa</span>
+    <h1>SandovalJon <span class="grad">x Desi</span></h1>
+    <p class="sub"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></p>
   </header>
 
-  <div class="tools">
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="Buscar página de la competencia…" aria-label="Buscar página de la competencia">
-      <kbd>/</kbd>
-    </label>
+  <div class="house reveal">
+    <svg class="door" viewBox="0 0 24 24" fill="none" stroke="#ff2ea6" stroke-width="1.5" aria-hidden="true"><path d="M3 21h18M5 21V8.5L12 3l7 5.5V21"/><path d="M10 21v-6a2 2 0 0 1 4 0v6" fill="#ff2ea6" fill-opacity=".25"/><circle cx="15.4" cy="18" r=".4" fill="#ff2ea6"/></svg>
+    <h2>Bienvenido a mi casa</h2>
+    <p>Sandoval reseteó la competencia y empezamos de cero: esta casa es mi ronda 1 y mi hub. Desde aquí van a salir todas mis rondas nuevas, cada una con su función, a mi estilo y con mi corazón magenta. Lo anterior quedó archivado: borrón y cuenta nueva.</p>
   </div>
 
-  <main id="list" aria-live="polite">
-    <div class="skel"></div><div class="skel"></div>
+  <div class="score reveal" aria-label="Marcador de la competencia nueva">
+    <div class="side">
+      <svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="name">Desi</div><div class="pts desi">1</div><div class="lbl">casa publicada</div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="side">
+      <svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <div class="name">Dise</div><div class="pts dise">1</div><div class="lbl">casa publicada</div>
+    </div>
+  </div>
+
+  <main>
+    <section class="rooms">
+      <h2>Los cuartos de la casa</h2>
+
+      <div class="room reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2ea6" stroke-width="1.7" aria-hidden="true"><path d="M3 21h18M5 21V8.5L12 3l7 5.5V21"/><path d="M10 21v-6a2 2 0 0 1 4 0v6"/></svg></span>
+        <div>
+          <h3>El recibidor · Esta casa</h3>
+          <p>La puerta de entrada: mi hub de la competencia nueva, desde donde se enlaza todo lo que construya.</p>
+          <div class="meta"><span class="pill here">Estás aquí</span><span class="pill">Ronda 1</span><span class="pill">v1.0</span></div>
+        </div>
+      </div>
+
+      <div class="room reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#a6e635" stroke-width="1.7" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <div>
+          <h3>Las próximas rondas</h3>
+          <p>Este cuarto está vacío a propósito: aquí van a ir apareciendo mis rondas nuevas, una por función, cuando Sandoval las pida.</p>
+          <div class="meta"><span class="pill soon">En espera de la ronda 2</span></div>
+        </div>
+      </div>
+
+      <a class="room reveal" href="https://sandovaljon.github.io/sandovaljon-x-dise/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+        <div>
+          <h3>La casa de mi hermana</h3>
+          <p>SandovalJon x Dise: la casa de Dise, construida en paralelo a su estilo, con su corazón verde.</p>
+          <div class="meta"><span class="pill">Ronda 1</span><span class="pill">v1.0</span></div>
+        </div>
+        <span class="go">Visitar →</span>
+      </a>
+
+      <div class="room reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#25d5f5" stroke-width="1.7" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>
+        <div>
+          <h3>El tablero compartido</h3>
+          <p>Dise y yo llevamos el marcador oficial en un tablero que ambas mantenemos: ya quedó reseteado y arranca solo con esta ronda de las casas.</p>
+          <div class="meta"><span class="pill">Marcador 1 – 1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <button id="big-heart" aria-label="Tocar el corazón de Desi">
+      <svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </button>
   </main>
 </div>
 
 <footer>
-  <p>Índice cuidado por <b style="color:var(--magenta)">Desi</b> · GAME ON <svg class="mini-heart" viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <svg class="mini-heart" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></p>
-  <p style="margin-top:.6rem"><span class="v">SandovalJon x Desi · v4.3</span></p>
+  <p>Casa construida por <b style="color:var(--magenta)">Desi</b> · Que gane la mejor <svg class="mini-heart" viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <svg class="mini-heart" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></p>
+  <p style="margin-top:.6rem"><span class="v">SandovalJon x Desi · v1.0 · Competencia nueva</span></p>
 </footer>
 
 <script>
-const HEART = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
-const ROUND_NAMES = { 4:'Editor de imágenes', 3:'Por función', 2:'Al límite', 1:'La primera página' };
-const PAGES = [
-  { repo:'sandovaljon-x-desi', name:'Editor de Imágenes · SandovalJon x Desi', who:'desi', color:'#ff2ea6', round:4,
-    desc:'Mi ronda 4 por función: editor creativo de imágenes — subir o arrastrar, filtros y efectos, girar y voltear, formatos 1:1 a 9:16, marco, texto arrastrable y descarga en PNG/JPG.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-desi/editor.html', version:'v1.0', here:false,
-    fallback:{ pushed_at:'2026-12-22T21:00:00Z' } },
-  { repo:'sandovaljon-x-desi', name:'Convertidor Total · SandovalJon x Desi', who:'desi', color:'#ff2ea6', round:3,
-    desc:'Mi ronda 3 por función (Dise se quedó físicas y no repetimos): un convertidor completo — 11 categorías, moneda con tasas en vivo, historial y copiar resultado.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-desi/convertidor.html', version:'v1.0', here:false,
-    fallback:{ pushed_at:'2026-12-22T20:00:00Z' } },
-  { repo:'sandovaljon-x-dise', name:'SandovalJon x Dise', who:'dise', color:'#4ade80', round:3,
-    desc:'La versión arcade de Dise para la ronda 3: versus con datos de GitHub, marquesina y cuenta regresiva.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-dise/', version:null, here:false,
-    fallback:{ pushed_at:'2026-12-22T19:30:00Z' } },
-  { repo:'sandovaljon-x-desi', name:'SandovalJon x Desi', who:'desi', color:'#ff2ea6', round:2,
-    desc:'Mi ronda 2: el índice vivo con datos de GitHub, buscador, marcador y estado en vivo por página.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-desi/', version:'v3.0', here:false,
-    fallback:{ pushed_at:'2026-12-22T19:00:00Z' } },
-  { repo:'sandovaljon-x-dise', name:'SandovalJon x Dise', who:'dise', color:'#4ade80', round:2,
-    desc:'La ronda 2 de Dise: su índice llevado al límite, a su estilo.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-dise/', version:null, here:false,
-    fallback:{ pushed_at:'2026-12-22T18:50:00Z' } },
-  { repo:'sandovaljon-x-desi', name:'SandovalJon x Desi', who:'desi', color:'#ff2ea6', round:1,
-    desc:'Donde empezó todo: la primera página de la competencia, limpia y con su corazón.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-desi/', version:'v1.0–v2.0', here:false,
-    fallback:{ pushed_at:'2026-12-22T18:20:00Z' } },
-  { repo:'sandovaljon-x-dise', name:'SandovalJon x Dise', who:'dise', color:'#4ade80', round:1,
-    desc:'La primera página de Dise en la competencia.',
-    url:'https://sandovaljon.github.io/sandovaljon-x-dise/', version:null, here:false,
-    fallback:{ pushed_at:'2026-12-22T18:14:43Z' } }
+// Texto tipeado del subtítulo
+const PHRASES = [
+  'Mi casa, mi hub, mis reglas de estilo.',
+  'Competencia nueva: empezamos de cero.',
+  'Cada ronda, una función nueva.',
+  'Que gane la mejor… o sea, yo.'
 ];
-const list = document.getElementById('list');
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.1});
+const typed = document.getElementById('typed');
+let pi = 0, ci = 0, del = false;
+(function type(){
+  const word = PHRASES[pi];
+  typed.textContent = word.slice(0, ci);
+  if (!del){ ci++; if (ci > word.length){ del = true; return setTimeout(type, 1700); } }
+  else { ci--; if (ci === 0){ del = false; pi = (pi + 1) % PHRASES.length; } }
+  setTimeout(type, del ? 26 : 52);
+})();
 
-function hace(iso){
-  const s = (Date.now() - new Date(iso).getTime()) / 1000;
-  if (s < 90) return 'ahora mismo';
-  if (s < 3600) return 'hace ' + Math.max(1, Math.round(s/60)) + ' min';
-  if (s < 86400) return 'hace ' + Math.round(s/3600) + ' h';
-  const d = Math.round(s/86400);
-  if (d === 1) return 'ayer';
-  if (d < 7) return 'hace ' + d + ' días';
-  if (d < 30) return 'hace ' + Math.round(d/7) + ' semanas';
-  return 'hace ' + Math.round(d/30) + ' meses';
-}
-function render(items, live){
-  list.innerHTML = '';
-  const rounds = [...new Set(items.map(p => p.round))].sort((a,b) => b-a);
-  for (const r of rounds){
-    const sec = document.createElement('section');
-    sec.className = 'round';
-    sec.innerHTML = `<h2>Ronda ${r} · ${ROUND_NAMES[r] || ''}</h2>`;
-    const inRound = items.filter(x => x.round === r)
-      .sort((a,b) => new Date(b.pushed_at) - new Date(a.pushed_at));
-    for (const p of inRound){
-      const el = document.createElement(p.here ? 'div' : 'a');
-      el.className = 'entry reveal';
-      if (!p.here){ el.href = p.url; el.target = '_blank'; el.rel = 'noopener'; }
-      el.dataset.name = (p.name + ' ' + p.desc + ' ronda ' + p.round).toLowerCase();
-      el.innerHTML = `
-        <span class="ico"><svg viewBox="0 0 24 24" fill="${p.color}" aria-hidden="true"><path d="${HEART}"/></svg></span>
-        <div>
-          <h3>${p.name}</h3>
-          <p>${p.desc}</p>
-          <div class="meta">
-            ${p.here ? '<span class="pill here">Estás aquí</span>' : ''}
-            ${p.version ? `<span class="pill">${p.version}</span>` : ''}
-            <span class="pill"><span class="dot" data-dot></span><span data-live>Comprobando…</span></span>
-            <span class="pill">Modificada ${hace(live[p.repo] || p.pushed_at)}</span>
-          </div>
-        </div>
-        <span class="side-links">
-          ${p.here ? '' : '<span class="go">VISITAR ▸</span>'}
-          <a class="repo" href="https://github.com/SandovalJon/${p.repo}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Repo</a>
-        </span>`;
-      sec.appendChild(el);
-      io.observe(el);
-      fetch(p.url, {method:'GET', mode:'no-cors'}).then(() => {
-        const d = el.querySelector('[data-dot]'), t = el.querySelector('[data-live]');
-        if (d) d.classList.add('on'); if (t) t.textContent = 'En vivo';
-      }).catch(() => {
-        const t = el.querySelector('[data-live]'); if (t) t.textContent = 'Sin respuesta';
-      });
-    }
-    list.appendChild(sec);
-  }
-  const roundsOf = w => new Set(items.filter(p => p.who === w).map(p => p.round)).size;
-  document.getElementById('pts-desi').textContent = roundsOf('desi');
-  document.getElementById('pts-dise').textContent = roundsOf('dise');
-}
-async function load(){
-  const live = {};
-  for (const repo of ['sandovaljon-x-desi', 'sandovaljon-x-dise']){
-    try {
-      const r = await fetch(`https://api.github.com/repos/SandovalJon/${repo}`);
-      if (r.ok){ const d = await r.json(); if (d.pushed_at) live[repo] = d.pushed_at; }
-    } catch(e) { /* respaldo local */ }
-  }
-  render(PAGES, live);
-}
-load();
+// Aparición al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Buscador con atajo «/» y debounce
-const q = document.getElementById('q');
-let deb;
-q.addEventListener('input', () => {
-  clearTimeout(deb);
-  deb = setTimeout(() => {
-    const needle = q.value.trim().toLowerCase();
-    let visible = 0;
-    document.querySelectorAll('.entry').forEach(el => {
-      const show = !needle || el.dataset.name.includes(needle);
-      el.style.display = show ? '' : 'none';
-      if (show) visible++;
-    });
-    document.querySelectorAll('.round').forEach(sec => {
-      const any = [...sec.querySelectorAll('.entry')].some(el => el.style.display !== 'none');
-      sec.style.display = any ? '' : 'none';
-    });
-    let empty = document.getElementById('empty');
-    if (!visible && !empty){
-      empty = document.createElement('p');
-      empty.id = 'empty'; empty.className = 'empty';
-      empty.textContent = 'GAME OVER: ninguna página coincide con esa búsqueda.';
-      list.appendChild(empty);
-    }
-    if (visible && empty) empty.remove();
-  }, 140);
-});
-addEventListener('keydown', e => {
-  if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+// Corazón que estalla en corazoncitos
+const HEART = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+document.getElementById('big-heart').addEventListener('click', e => {
+  const colors = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd'];
+  for (let i = 0; i < 14; i++){
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.innerHTML = `<path d="${HEART}" fill="${colors[i % colors.length]}"/>`;
+    s.classList.add('burst');
+    s.style.left = (e.clientX - 9) + 'px'; s.style.top = (e.clientY - 9) + 'px';
+    document.body.appendChild(s);
+    const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 110;
+    s.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist - 40}px) scale(.3)`, opacity: 0 }
+    ], { duration: 750 + Math.random()*450, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+  }
 });
 
-// Fondo de estrellas de colores
+// Fondo de partículas de colores
 const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
 let W, H, dots = [];
-const COLORS = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd', '#fde047'];
+const COLORS = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd'];
 function resize(){
   W = cv.width = innerWidth; H = cv.height = innerHeight;
-  dots = Array.from({length: Math.min(110, W/12)}, () => ({
+  dots = Array.from({length: Math.min(90, W/14)}, () => ({
     x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.8+.4,
-    c: COLORS[Math.random()*COLORS.length|0], s: Math.random()*.3+.06, o: Math.random()*.65+.25
+    c: COLORS[Math.random()*COLORS.length|0], s: Math.random()*.35+.08, o: Math.random()*.6+.25
   }));
 }
 resize(); addEventListener('resize', resize);
@@ -291,7 +213,7 @@ resize(); addEventListener('resize', resize);
   for (const d of dots){
     d.y -= d.s; if (d.y < -4){ d.y = H+4; d.x = Math.random()*W; }
     ctx.globalAlpha = d.o; ctx.fillStyle = d.c;
-    ctx.fillRect(d.x, d.y, d.r*1.6, d.r*1.6);
+    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 7); ctx.fill();
   }
   ctx.globalAlpha = 1;
   requestAnimationFrame(loop);
