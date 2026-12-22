@@ -6,4 +6,4 @@ Un solo `index.html`, sin dependencias: portada con partículas de colores y tex
 
 **En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-Versión: v1.0
+Versión: v1.1
