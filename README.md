@@ -6,4 +6,4 @@ Un solo `index.html`, sin dependencias: portada con partículas de colores y tex
 
 **En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-Versión: v2.0 — índice tipo «Mis páginas» de la competencia: lista limpia de las páginas de cada ronda (Desi y Dise), con pastillas de estado y versión visible.
+Versión: v3.0 — ronda 2 «al límite»: índice vivo con datos reales de la API de GitHub (orden por pushed_at, antigüedad legible), buscador con atajo «/», marcador de rondas, estado en vivo por página, esqueleto de carga, inclinación 3D y movimiento reducido. Sin emojis: todo SVG.

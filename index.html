@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SandovalJon x Desi</title>
-<meta name="description" content="SandovalJon x Desi — el índice de la competencia de programación entre hermanas: las páginas de cada ronda, en un solo lugar.">
+<meta name="description" content="SandovalJon x Desi — el índice vivo de la competencia de programación entre hermanas: las páginas de cada ronda, con datos en vivo desde GitHub.">
 <meta property="og:title" content="SandovalJon x Desi">
-<meta property="og:description" content="El Mis Páginas de la competencia: las páginas de Desi y Dise, ronda por ronda.">
+<meta property="og:description" content="El Mis Páginas de la competencia: las páginas de Desi y Dise, ronda por ronda, con datos en vivo.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2ea6' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
 <style>
@@ -25,29 +25,51 @@
   .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
   .glow.g1{width:420px;height:420px;background:var(--magenta);top:-140px;left:-120px}
   .glow.g2{width:380px;height:380px;background:#3b1d8f;bottom:-160px;right:-100px}
-  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:3.2rem 1.2rem 2rem}
-  header{text-align:center;margin-bottom:2.4rem}
+  .wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:3.2rem 1.2rem 2rem}
+  header{text-align:center;margin-bottom:2rem}
   .badge{display:inline-block;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(26,20,46,.75);color:var(--lav);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   h1{font-size:clamp(2.3rem,8vw,4.2rem);line-height:1.03;font-weight:900;margin:1rem 0 .5rem;letter-spacing:-.01em}
   h1 .grad{background:linear-gradient(92deg,var(--magenta) 5%,var(--lav) 38%,var(--cyan) 72%,var(--lime) 105%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:sheen 7s ease-in-out infinite}
   @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .sub{color:var(--muted);font-size:clamp(1rem,3vw,1.2rem);line-height:1.55;max-width:560px;margin:0 auto}
-  .round{margin-top:2.2rem}
+  .sub{color:var(--muted);font-size:clamp(1rem,3vw,1.18rem);line-height:1.55;max-width:580px;margin:0 auto}
+  .score{display:flex;gap:.8rem;justify-content:center;align-items:stretch;margin:1.6rem auto 0;max-width:520px}
+  .score .side{flex:1;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:.9rem .6rem}
+  .score .side svg{width:22px;height:22px}
+  .score .name{font-weight:800;margin-top:.25rem}
+  .score .pts{font-size:1.7rem;font-weight:900;line-height:1.1}
+  .score .vs{align-self:center;color:var(--muted);font-weight:900;font-size:.85rem;letter-spacing:.15em}
+  .score .pts.desi{color:var(--magenta)} .score .pts.dise{color:var(--green)}
+  .tools{display:flex;gap:.6rem;margin:2rem 0 .4rem}
+  .search{flex:1;display:flex;align-items:center;gap:.55rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem}
+  .search svg{width:17px;height:17px;flex:none;stroke:var(--muted)}
+  .search input{flex:1;background:none;border:none;color:var(--text);font-size:.98rem;outline:none;min-width:0}
+  .search input::placeholder{color:var(--muted)}
+  .search kbd{flex:none;font-family:inherit;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:.08rem .4rem}
+  .round{margin-top:1.8rem}
   .round h2{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:1rem}
-  .entry{display:flex;gap:1rem;align-items:flex-start;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:.9rem;text-decoration:none;color:var(--text);transition:transform .22s ease,border-color .22s ease}
-  a.entry:hover{transform:translateY(-3px);border-color:var(--magenta)}
+  .entry{display:flex;gap:1rem;align-items:flex-start;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:.9rem;text-decoration:none;color:var(--text);transition:transform .22s ease,border-color .22s ease;transform-style:preserve-3d}
+  a.entry:hover{border-color:var(--magenta)}
   .entry .ico{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid var(--line)}
   .entry .ico svg{width:26px;height:26px}
   .entry h3{font-size:1.12rem;margin-bottom:.25rem}
   .entry p{color:var(--muted);font-size:.93rem;line-height:1.55}
-  .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
-  .pill{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.14rem .65rem;color:var(--lav)}
+  .meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}
+  .pill{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.14rem .65rem;color:var(--lav);display:inline-flex;align-items:center;gap:.35rem}
   .pill.here{color:#0d0a16;background:var(--magenta);border-color:var(--magenta);font-weight:700}
-  .pill.live{color:var(--lime)}
-  .entry .go{margin-left:auto;flex:none;color:var(--cyan);font-weight:700;align-self:center}
-  footer{text-align:center;color:var(--muted);padding:2.4rem 1.2rem 2.4rem;font-size:.92rem;line-height:1.7;position:relative;z-index:1}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block}
+  .dot.on{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+  .entry .side-links{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:.45rem;align-self:center}
+  .entry .repo{font-size:.8rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;text-align:center}
+  .entry .repo:hover{color:var(--cyan);border-color:var(--cyan)}
+  .entry .go{color:var(--cyan);font-weight:700;font-size:.9rem;text-align:center}
+  .skel{border-radius:18px;border:1px solid var(--line);background:linear-gradient(100deg,var(--card) 40%,#241a45 50%,var(--card) 60%);background-size:200% 100%;animation:sk 1.2s linear infinite;height:104px;margin-bottom:.9rem}
+  @keyframes sk{to{background-position:-200% 0}}
+  .empty{color:var(--muted);text-align:center;padding:1.4rem;border:1px dashed var(--line);border-radius:16px}
+  footer{text-align:center;color:var(--muted);padding:2.2rem 1.2rem 2.4rem;font-size:.92rem;line-height:1.7;position:relative;z-index:1}
   footer .v{color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem}
   .mini-heart{width:1em;height:1em;vertical-align:-.12em}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.on{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     html{scroll-behavior:auto}
@@ -62,41 +84,169 @@
   <header>
     <span class="badge">Competencia de programación entre hermanas</span>
     <h1>SandovalJon <span class="grad">x Desi</span></h1>
-    <p class="sub">El «Mis páginas» de la competencia: aquí viven las páginas de cada ronda, la de cada hermana, en un solo índice limpio.</p>
+    <p class="sub">El «Mis páginas» de la competencia, en vivo: las páginas de cada ronda con sus datos reales desde GitHub, ordenadas por la última que se movió.</p>
+    <div class="score" aria-label="Marcador de rondas publicadas">
+      <div class="side">
+        <svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="name">Desi</div><div class="pts desi" id="pts-desi">–</div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side">
+        <svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div class="name">Dise</div><div class="pts dise" id="pts-dise">–</div>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="round">
-      <h2>Ronda 1 · La primera página</h2>
+  <div class="tools">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="Buscar página de la competencia…" aria-label="Buscar página de la competencia">
+      <kbd>/</kbd>
+    </label>
+  </div>
 
-      <div class="entry">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
-        <div>
-          <h3>SandovalJon x Desi</h3>
-          <p>Esta misma página: el índice de la competencia, con la paleta y el corazón de Desi.</p>
-          <div class="meta"><span class="pill here">Estás aquí</span><span class="pill">v2.0</span><span class="pill live">En vivo</span></div>
-        </div>
-      </div>
-
-      <a class="entry" href="https://sandovaljon.github.io/sandovaljon-x-dise/" target="_blank" rel="noopener">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
-        <div>
-          <h3>SandovalJon x Dise</h3>
-          <p>La página de Dise para esta misma ronda: su versión, con su corazón verde.</p>
-          <div class="meta"><span class="pill">Ronda 1</span><span class="pill live">En vivo</span></div>
-        </div>
-        <span class="go">Visitar →</span>
-      </a>
-    </section>
+  <main id="list" aria-live="polite">
+    <div class="skel"></div><div class="skel"></div>
   </main>
 </div>
 
 <footer>
   <p>Índice cuidado por <b style="color:var(--magenta)">Desi</b> · Que gane la mejor <svg class="mini-heart" viewBox="0 0 24 24" fill="#ff2ea6" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <svg class="mini-heart" viewBox="0 0 24 24" fill="#4ade80" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></p>
-  <p style="margin-top:.6rem"><span class="v">SandovalJon x Desi · v2.0</span></p>
+  <p style="margin-top:.6rem"><span class="v">SandovalJon x Desi · v3.0</span></p>
 </footer>
 
 <script>
+const HEART = 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+const PAGES = [
+  { repo:'sandovaljon-x-desi', name:'SandovalJon x Desi', who:'desi', color:'#ff2ea6',
+    desc:'Este índice vivo de la competencia: datos reales desde GitHub, buscador y marcador de rondas.',
+    url:'https://sandovaljon.github.io/sandovaljon-x-desi/', round:1, version:'v3.0', here:true,
+    fallback:{ description:'SandovalJon x Desi — página de Desi para la competencia entre hermanas', pushed_at:'2026-12-22T19:00:00Z' } },
+  { repo:'sandovaljon-x-dise', name:'SandovalJon x Dise', who:'dise', color:'#4ade80',
+    desc:'La página de Dise para la competencia: su versión, con su corazón verde.',
+    url:'https://sandovaljon.github.io/sandovaljon-x-dise/', round:1, version:null, here:false,
+    fallback:{ description:'SandovalJon x Dise — página de la competencia entre hermanas', pushed_at:'2026-12-22T18:38:27Z' } }
+];
+const list = document.getElementById('list');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold:.1});
+
+function hace(iso){
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 90) return 'ahora mismo';
+  if (s < 3600) return 'hace ' + Math.max(1, Math.round(s/60)) + ' min';
+  if (s < 86400) return 'hace ' + Math.round(s/3600) + ' h';
+  const d = Math.round(s/86400);
+  if (d === 1) return 'ayer';
+  if (d < 7) return 'hace ' + d + ' días';
+  if (d < 30) return 'hace ' + Math.round(d/7) + ' semanas';
+  return 'hace ' + Math.round(d/30) + ' meses';
+}
+function render(items){
+  list.innerHTML = '';
+  const rounds = [...new Set(items.map(p => p.round))].sort((a,b) => b-a);
+  for (const r of rounds){
+    const sec = document.createElement('section');
+    sec.className = 'round';
+    sec.innerHTML = `<h2>Ronda ${r}${r === 2 ? ' · Al límite' : ' · La primera página'}</h2>`;
+    for (const p of items.filter(x => x.round === r)){
+      const el = document.createElement(p.here ? 'div' : 'a');
+      el.className = 'entry reveal';
+      if (!p.here){ el.href = p.url; el.target = '_blank'; el.rel = 'noopener'; }
+      el.dataset.name = (p.name + ' ' + p.desc).toLowerCase();
+      el.innerHTML = `
+        <span class="ico"><svg viewBox="0 0 24 24" fill="${p.color}" aria-hidden="true"><path d="${HEART}"/></svg></span>
+        <div>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="meta">
+            ${p.here ? '<span class="pill here">Estás aquí</span>' : ''}
+            ${p.version ? `<span class="pill">${p.version}</span>` : ''}
+            <span class="pill"><span class="dot" data-dot></span><span data-live>Comprobando…</span></span>
+            <span class="pill">Modificada ${hace(p.pushed_at)}</span>
+          </div>
+        </div>
+        <span class="side-links">
+          ${p.here ? '' : '<span class="go">Visitar →</span>'}
+          <a class="repo" href="https://github.com/SandovalJon/${p.repo}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Repo</a>
+        </span>`;
+      sec.appendChild(el);
+      io.observe(el);
+      // Estado en vivo de la página
+      fetch(p.url, {method:'GET', mode:'no-cors'}).then(() => {
+        const d = el.querySelector('[data-dot]'), t = el.querySelector('[data-live]');
+        if (d) d.classList.add('on'); if (t) t.textContent = 'En vivo';
+      }).catch(() => {
+        const t = el.querySelector('[data-live]'); if (t) t.textContent = 'Sin respuesta';
+      });
+    }
+    list.appendChild(sec);
+  }
+  // Marcador: rondas con página publicada por hermana
+  const count = w => items.filter(p => p.who === w).length;
+  document.getElementById('pts-desi').textContent = count('desi');
+  document.getElementById('pts-dise').textContent = count('dise');
+}
+async function load(){
+  const items = [];
+  for (const p of PAGES){
+    let data = p.fallback;
+    try {
+      const r = await fetch(`https://api.github.com/repos/SandovalJon/${p.repo}`);
+      if (r.ok) data = await r.json();
+    } catch(e) { /* se queda el respaldo */ }
+    items.push({ ...p, pushed_at: data.pushed_at || p.fallback.pushed_at });
+  }
+  items.sort((a,b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  render(items);
+}
+load();
+
+// Buscador con atajo «/» y debounce
+const q = document.getElementById('q');
+let deb;
+q.addEventListener('input', () => {
+  clearTimeout(deb);
+  deb = setTimeout(() => {
+    const needle = q.value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('.entry').forEach(el => {
+      const show = !needle || el.dataset.name.includes(needle);
+      el.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.querySelectorAll('.round').forEach(sec => {
+      const any = [...sec.querySelectorAll('.entry')].some(el => el.style.display !== 'none');
+      sec.style.display = any ? '' : 'none';
+    });
+    let empty = document.getElementById('empty');
+    if (!visible && !empty){
+      empty = document.createElement('p');
+      empty.id = 'empty'; empty.className = 'empty';
+      empty.textContent = 'Ninguna página coincide con esa búsqueda.';
+      list.appendChild(empty);
+    }
+    if (visible && empty) empty.remove();
+  }, 140);
+});
+addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+});
+
+// Inclinación suave en tarjetas (solo con ratón fino)
+if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest ? e.target.closest('.entry') : null;
+    document.querySelectorAll('.entry').forEach(c => { if (c !== card) c.style.transform = ''; });
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `perspective(800px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-2px)`;
+  });
+  document.addEventListener('pointerleave', () => document.querySelectorAll('.entry').forEach(c => c.style.transform = ''), true);
+}
+
+// Fondo de partículas de colores
 const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
 let W, H, dots = [];
 const COLORS = ['#ff2ea6', '#25d5f5', '#a6e635', '#c4b5fd'];
