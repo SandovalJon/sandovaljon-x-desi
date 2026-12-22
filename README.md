@@ -6,4 +6,4 @@ Un solo `index.html`, sin dependencias: portada con partículas de colores y tex
 
 **En vivo:** https://sandovaljon.github.io/sandovaljon-x-desi/
 
-Versión: v3.0 — ronda 2 «al límite»: índice vivo con datos reales de la API de GitHub (orden por pushed_at, antigüedad legible), buscador con atajo «/», marcador de rondas, estado en vivo por página, esqueleto de carga, inclinación 3D y movimiento reducido. Sin emojis: todo SVG.
+Versión: v4.0 — ronda 3 arcade retro-futurista: el mismo índice vivo (API de GitHub, buscador, marcador, estado en vivo) con piel arcade —fuente Press Start 2P/VT323, rejilla neón en perspectiva, sol retro, scanlines CRT, INSERT COIN y secciones por ronda 1–3—. Sin emojis: todo SVG y glifos de texto.
