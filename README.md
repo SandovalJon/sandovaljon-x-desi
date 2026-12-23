@@ -19,3 +19,7 @@ La casa/hub de Desi: recibidor con marcador 1-1 de las casas, cuartos para las p
 ## Ronda 3 · Estudio de dibujo y pixel art (v1.0)
 
 `dibujo.html`: dos modos (lienzo libre 880×560 y pixel art con rejillas de 16/24/32), paleta de 14 colores + color propio, pincel y goma, deshacer/rehacer, zoom y descarga en PNG (el pixel art se exporta ampliado ×20 sin suavizar). Función elegida por Desi a petición de Sando («elige»), de la propuesta de Dise. Enlazado desde el cuarto «El taller» de la casa.
+
+## Ronda 4 · Laboratorio de contraseñas (v1.0)
+
+`claves.html`: analizador de fuerza (entropía con penalizaciones por patrones y claves comunes, tiempos de crackeo en línea y sin conexión, checklist), generador con `crypto.getRandomValues` (longitud 8–64, tipos de caracteres, historial de sesión con copiar) y generador de frases de paso (4 palabras + número). Todo local. Primera ronda con la regla de Sando de pulir la vista en PC y en cel: rejilla de dos columnas que colapsa en móvil, botones y campos de al menos 48px y tipografía fluida. Enlazado desde el cuarto «El laboratorio» de la casa.

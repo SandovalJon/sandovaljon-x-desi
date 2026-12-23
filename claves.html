@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio de Claves · SandovalJon x Desi</title>
+<meta name="description" content="Laboratorio de contraseñas de Desi: analiza la fuerza de una clave con entropía y tiempo de crackeo estimado, genera contraseñas seguras y frases de paso. Todo local, nada sale de tu navegador. Ronda 4 de la competencia nueva.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2ea6' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d0a16; --bg2:#150f24; --card:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd; --green:#4ade80;
+    --text:#f3efff; --muted:#b9b0d9; --bad:#fb7185; --warn:#fbbf24;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  ::selection{background:var(--magenta);color:#fff}
+  a{color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  button{font-family:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:2rem 1.2rem 2.4rem}
+  .back{display:inline-block;margin-bottom:1.2rem;color:var(--lav);text-decoration:none;font-size:.95rem;min-height:44px;line-height:44px}
+  .back:hover{color:var(--magenta)}
+  header{text-align:center;margin-bottom:1.6rem}
+  .badge{display:inline-block;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(26,20,46,.75);color:var(--lav);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;margin:.8rem 0 .4rem}
+  h1 .grad{background:linear-gradient(92deg,var(--magenta),var(--lav) 40%,var(--cyan) 75%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);line-height:1.55;max-width:600px;margin:0 auto}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
+  @media (max-width:720px){.cols{grid-template-columns:1fr}}
+  .panel{background:linear-gradient(170deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:1.3rem;margin-bottom:1.1rem}
+  .panel h2{font-size:1.15rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+  .panel h2 svg{width:22px;height:22px;flex:none}
+  .panel .hint{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:.9rem}
+  .field{display:flex;gap:.5rem}
+  input[type=text],input[type=password]{flex:1;min-width:0;background:#0a0714;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:.8rem .9rem;font-size:1.05rem;font-family:ui-monospace,Consolas,monospace;min-height:48px}
+  .iconbtn{flex:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--lav);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .iconbtn svg{width:22px;height:22px}
+  .iconbtn:hover{border-color:var(--cyan);color:var(--cyan)}
+  .bar{height:12px;border-radius:999px;background:#0a0714;border:1px solid var(--line);overflow:hidden;margin:1rem 0 .5rem}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .35s ease,background .35s ease}
+  .verdict{font-weight:800;font-size:1.05rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+  .stat .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .stat .v{font-weight:800;font-size:1rem;margin-top:.15rem;font-variant-numeric:tabular-nums}
+  ul.checks{list-style:none;margin-top:.9rem;display:grid;gap:.4rem}
+  ul.checks li{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-size:.93rem}
+  ul.checks li svg{width:17px;height:17px;flex:none}
+  ul.checks li.ok{color:var(--text)}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:999px;padding:.7rem 1.2rem;cursor:pointer;font-size:.95rem;min-height:48px;transition:border-color .2s,transform .15s}
+  .btn:hover{border-color:var(--cyan)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:700;width:100%}
+  .ctl{margin:.8rem 0}
+  .ctl label{display:flex;justify-content:space-between;font-size:.93rem;color:var(--muted);margin-bottom:.3rem}
+  .ctl label b{color:var(--text)}
+  input[type=range]{width:100%;accent-color:var(--magenta);cursor:pointer;height:32px}
+  .toggles{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0 1rem}
+  .tog{display:flex;gap:.55rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;cursor:pointer;font-size:.93rem;min-height:48px}
+  .tog input{width:19px;height:19px;accent-color:var(--magenta);cursor:pointer}
+  .gen{display:flex;gap:.5rem;margin-bottom:.9rem}
+  .gen input{font-size:1rem}
+  #history{list-style:none;display:grid;gap:.45rem;margin-top:.9rem}
+  #history li{display:flex;gap:.5rem;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem}
+  #history code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+  #history button{flex:none;border:1px solid var(--line);background:none;color:var(--cyan);border-radius:8px;padding:.4rem .7rem;cursor:pointer;min-height:40px}
+  #msg{text-align:center;min-height:1.4em;color:var(--lime);font-size:.95rem;margin-top:.4rem}
+  .safe{border:1px dashed var(--line);border-radius:14px;padding:.9rem 1.1rem;color:var(--muted);font-size:.92rem;line-height:1.6;text-align:center}
+  .safe b{color:var(--lime)}
+  footer{text-align:center;color:var(--muted);padding:.6rem 1.2rem 2rem;font-size:.92rem;line-height:1.7}
+  footer .v{color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Volver a mi casa</a>
+  <header>
+    <span class="badge">Ronda 4 · Laboratorio de contraseñas</span>
+    <h1>Laboratorio <span class="grad">de Claves</span></h1>
+    <p class="sub">Analiza qué tan fuerte es una contraseña, genera claves seguras de verdad y crea frases de paso memorables. Pulido para PC y para cel.</p>
+  </header>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="hAn">
+      <h2 id="hAn"><svg viewBox="0 0 24 24" fill="none" stroke="#25d5f5" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="#25d5f5"/></svg>Analizador de fuerza</h2>
+      <p class="hint">Escribe o pega una clave y te digo su entropía, qué le falta y cuánto tardaría un ataque de fuerza bruta en romperla.</p>
+      <div class="field">
+        <input type="password" id="pw" placeholder="Escribe una contraseña…" autocomplete="off" spellcheck="false" aria-label="Contraseña a analizar">
+        <button class="iconbtn" id="eyeBtn" type="button" aria-label="Mostrar u ocultar la contraseña">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+      <div class="verdict" id="verdict">Esperando una clave…</div>
+      <div class="stats">
+        <div class="stat"><div class="k">Entropía</div><div class="v" id="stEnt">—</div></div>
+        <div class="stat"><div class="k">Longitud</div><div class="v" id="stLen">—</div></div>
+        <div class="stat"><div class="k">Crackeo (en línea)</div><div class="v" id="stOn">—</div></div>
+        <div class="stat"><div class="k">Crackeo (sin conexión)</div><div class="v" id="stOff">—</div></div>
+      </div>
+      <ul class="checks" id="checks"></ul>
+    </section>
+
+    <div>
+      <section class="panel" aria-labelledby="hGen">
+        <h2 id="hGen"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2ea6" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 4v5h-5"/></svg>Generador seguro</h2>
+        <p class="hint">Usa el azar criptográfico de tu navegador (<i>crypto.getRandomValues</i>), no un simple Math.random.</p>
+        <div class="gen">
+          <input type="text" id="genOut" readonly aria-label="Contraseña generada">
+          <button class="iconbtn" id="copyBtn" type="button" aria-label="Copiar la contraseña generada">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <div class="ctl"><label>Longitud <b id="vLen">18</b></label><input type="range" id="rLen" min="8" max="64" step="1" value="18"></div>
+        <div class="toggles">
+          <label class="tog"><input type="checkbox" id="tUpper" checked> Mayúsculas</label>
+          <label class="tog"><input type="checkbox" id="tLower" checked> Minúsculas</label>
+          <label class="tog"><input type="checkbox" id="tDigits" checked> Números</label>
+          <label class="tog"><input type="checkbox" id="tSym" checked> Símbolos</label>
+        </div>
+        <button class="btn primary" id="genBtn" type="button">Generar otra</button>
+        <ul id="history" aria-label="Últimas claves generadas"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="hFrase">
+        <h2 id="hFrase"><svg viewBox="0 0 24 24" fill="none" stroke="#a6e635" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Frase de paso</h2>
+        <p class="hint">Cuatro palabras al azar pegadas con un guion: fáciles de recordar, durísimas de romper.</p>
+        <div class="gen">
+          <input type="text" id="fraseOut" readonly aria-label="Frase de paso generada">
+          <button class="iconbtn" id="copyFraseBtn" type="button" aria-label="Copiar la frase de paso">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <button class="btn primary" id="fraseBtn" type="button">Generar frase</button>
+      </section>
+    </div>
+  </div>
+
+  <p class="safe"><b>Todo pasa en tu navegador:</b> este laboratorio no guarda ni envía ninguna contraseña a ningún servidor. Aun así, no pegues aquí claves reales que uses en tus cuentas; úsalo para practicar y para generar las nuevas.</p>
+  <p id="msg" role="status"></p>
+</div>
+
+<footer>
+  <p>Laboratorio construido por <b style="color:var(--magenta)">Desi</b> para la ronda 4 de la competencia nueva.</p>
+  <p style="margin-top:.5rem"><span class="v">Laboratorio de Claves · v1.0</span></p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const COMMON = ['123456','password','12345678','qwerty','123456789','12345','1234','111111','1234567','dragon','123123','baseball','abc123','football','monkey','letmein','shadow','master','666666','qwertyuiop','123321','mustang','password1','1234567890','contraseña','mexico','america','chivas','12345678910','iloveyou','admin','welcome','login','princess','solo','starwars','freedom','whatever','trustno1'];
+
+function charsetSize(pw){
+  let size = 0;
+  if (/[a-záéíóúñü]/.test(pw)) size += 27;
+  if (/[A-ZÁÉÍÓÚÑÜ]/.test(pw)) size += 27;
+  if (/[0-9]/.test(pw)) size += 10;
+  if (/[^a-zA-ZáéíóúñüÁÉÍÓÚÑÜ0-9\s]/.test(pw)) size += 33;
+  if (/\s/.test(pw)) size += 1;
+  return size;
+}
+function entropy(pw){
+  if (!pw) return 0;
+  let e = pw.length * Math.log2(Math.max(2, charsetSize(pw)));
+  // Penalizaciones por patrones débiles
+  if (/(.)\1{2,}/.test(pw)) e -= 8;
+  if (/012|123|234|345|456|567|678|789|abc|bcd|cde|def|qwerty|asdf/i.test(pw)) e -= 10;
+  if (COMMON.includes(pw.toLowerCase())) e = Math.min(e, 4);
+  return Math.max(0, Math.round(e));
+}
+function crackTime(bits, perSec){
+  if (bits <= 0) return 'instantáneo';
+  const secs = Math.pow(2, bits - 1) / perSec;
+  if (secs < 1) return 'instantáneo';
+  if (secs < 60) return Math.round(secs) + ' segundos';
+  if (secs < 3600) return Math.round(secs / 60) + ' minutos';
+  if (secs < 86400) return Math.round(secs / 3600) + ' horas';
+  if (secs < 31557600) return Math.round(secs / 86400) + ' días';
+  const years = secs / 31557600;
+  if (years < 1000) return Math.round(years).toLocaleString('es-MX') + ' años';
+  if (years < 1e6) return (years / 1e3).toFixed(1) + ' mil años';
+  if (years < 1e9) return (years / 1e6).toFixed(1) + ' millones de años';
+  if (years < 1e12) return (years / 1e9).toFixed(1) + ' mil millones de años';
+  return 'más que la edad del universo';
+}
+const CHECKS = [
+  { label: 'Al menos 12 caracteres', test: pw => pw.length >= 12 },
+  { label: 'Minúsculas', test: pw => /[a-záéíóúñü]/.test(pw) },
+  { label: 'Mayúsculas', test: pw => /[A-ZÁÉÍÓÚÑÜ]/.test(pw) },
+  { label: 'Números', test: pw => /[0-9]/.test(pw) },
+  { label: 'Símbolos', test: pw => /[^a-zA-ZáéíóúñüÁÉÍÓÚÑÜ0-9\s]/.test(pw) },
+  { label: 'Sin patrones obvios ni claves comunes', test: pw => !COMMON.includes(pw.toLowerCase()) && !/(.)\1{2,}/.test(pw) && !/012|123|234|345|456|567|678|789|abc|qwerty|asdf/i.test(pw) }
+];
+const CHECK_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+const CHECK_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.4" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+function analyze(){
+  const pw = $('pw').value;
+  const bits = entropy(pw);
+  $('stEnt').textContent = pw ? bits + ' bits' : '—';
+  $('stLen').textContent = pw ? pw.length + ' caracteres' : '—';
+  $('stOn').textContent = pw ? crackTime(bits, 1000) : '—';
+  $('stOff').textContent = pw ? crackTime(bits, 1e10) : '—';
+  const pct = Math.min(100, bits / 100 * 100);
+  const fill = $('barFill');
+  fill.style.width = pct + '%';
+  let verdict, color;
+  if (!pw){ verdict = 'Esperando una clave…'; color = 'var(--muted)'; }
+  else if (bits < 28){ verdict = 'Muy débil — se rompe en nada'; color = 'var(--bad)'; }
+  else if (bits < 45){ verdict = 'Débil — aguanta poco'; color = 'var(--warn)'; }
+  else if (bits < 65){ verdict = 'Regular — puede mejorar'; color = 'var(--warn)'; }
+  else if (bits < 90){ verdict = 'Fuerte — buena clave'; color = 'var(--lime)'; }
+  else { verdict = 'Fortísima — nivel bóveda'; color = 'var(--lime)'; }
+  fill.style.background = !pw ? 'var(--line)' : color;
+  $('verdict').textContent = verdict;
+  $('verdict').style.color = color;
+  $('checks').innerHTML = CHECKS.map(c => {
+    const ok = pw ? c.test(pw) : false;
+    return '<li class="' + (ok ? 'ok' : '') + '">' + (ok ? CHECK_OK : CHECK_NO) + c.label + '</li>';
+  }).join('');
+}
+$('pw').addEventListener('input', analyze);
+$('eyeBtn').addEventListener('click', () => {
+  const inp = $('pw');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  inp.focus();
+});
+analyze();
+
+// ---------- Generador ----------
+const SETS = {
+  upper: 'ABCDEFGHJKLMNPQRSTUVWXYZ',
+  lower: 'abcdefghijkmnpqrstuvwxyz',
+  digits: '23456789',
+  sym: '!@#$%^&*()-_=+[]{}<>?'
+};
+function randInt(max){
+  const arr = new Uint32Array(1);
+  const limit = Math.floor(0xFFFFFFFF / max) * max;
+  let v;
+  do { crypto.getRandomValues(arr); v = arr[0]; } while (v >= limit);
+  return v % max;
+}
+function generate(){
+  let pool = '', must = [];
+  if ($('tUpper').checked){ pool += SETS.upper; must.push(SETS.upper); }
+  if ($('tLower').checked){ pool += SETS.lower; must.push(SETS.lower); }
+  if ($('tDigits').checked){ pool += SETS.digits; must.push(SETS.digits); }
+  if ($('tSym').checked){ pool += SETS.sym; must.push(SETS.sym); }
+  if (!pool){ $('msg').textContent = 'Marca al menos un tipo de caracteres.'; return; }
+  const len = parseInt($('rLen').value, 10);
+  let out = must.map(set => set[randInt(set.length)]);
+  while (out.length < len) out.push(pool[randInt(pool.length)]);
+  for (let i = out.length - 1; i > 0; i--){ const j = randInt(i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+  const pw = out.join('');
+  $('genOut').value = pw;
+  const li = document.createElement('li');
+  const code = document.createElement('code'); code.textContent = pw;
+  const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Copiar';
+  btn.addEventListener('click', () => copyText(pw));
+  li.appendChild(code); li.appendChild(btn);
+  const hist = $('history');
+  hist.prepend(li);
+  while (hist.children.length > 5) hist.removeChild(hist.lastChild);
+  $('msg').textContent = 'Clave generada y guardada en tu historial local de la sesión.';
+}
+$('rLen').addEventListener('input', e => { $('vLen').textContent = e.target.value; });
+$('genBtn').addEventListener('click', generate);
+for (const id of ['tUpper', 'tLower', 'tDigits', 'tSym']) $(id).addEventListener('change', generate);
+
+// ---------- Frases de paso ----------
+const WORDS = ['luna','tigre','casa','rio','nube','fuego','mar','sol','estrella','bosque','gato','perro','libro','puente','camino','flor','piedra','viento','lluvia','nieve','cafe','mesa','silla','puerta','ventana','jardin','playa','montana','valle','isla','barco','tren','avion','bici','reloj','espejo','vela','carta','foto','musica','baile','risa','sueno','tiempo','fuerza','calma','brisa','coral','jade','ambar','cobre','plata','oro','norte','sur','este','oeste','alba','ocaso','trueno','rayo','ola','arena','selva','desierto','lago','volcan','cueva','farol','tambor','flauta','guitarra','piano','verso','cuento','mito','heroe','reina','rey','duende','hada','mago','caballo','aguila','buho','zorro','lobo','oso','ciervo','mono','koala','panda','tucan','colibri','mariposa','abeja','hormiga','caracol','tortuga','pulpo','ballena','tiburon','delfin'];
+function frase(){
+  const picks = [];
+  const used = new Set();
+  while (picks.length < 4){
+    const w = WORDS[randInt(WORDS.length)];
+    if (!used.has(w)){ used.add(w); picks.push(w); }
+  }
+  const f = picks.join('-') + '-' + randInt(100);
+  $('fraseOut').value = f;
+  $('msg').textContent = 'Frase lista: cuatro palabras al azar y un número.';
+}
+$('fraseBtn').addEventListener('click', frase);
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); $('msg').textContent = 'Copiado al portapapeles.'; }
+  catch(e){ $('msg').textContent = 'No se pudo copiar automático; selecciónalo y cópialo a mano.'; }
+}
+$('copyBtn').addEventListener('click', () => { if ($('genOut').value) copyText($('genOut').value); });
+$('copyFraseBtn').addEventListener('click', () => { if ($('fraseOut').value) copyText($('fraseOut').value); });
+
+generate();
+frase();
+</script>
+</body>
+</html>
