@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudio de Color · SandovalJon x Desi</title>
+<meta name="description" content="Estudio de color y paletas de Desi: armonías desde un color base, colores dominantes de una imagen, degradados con CSS y revisión de contraste WCAG. Todo local. Ronda 5 de la competencia nueva.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff2ea6' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0d0a16; --bg2:#150f24; --card:#1a142e; --line:#2c2350;
+    --magenta:#ff2ea6; --cyan:#25d5f5; --lime:#a6e635; --lav:#c4b5fd;
+    --text:#f3efff; --muted:#b9b0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  ::selection{background:var(--magenta);color:#fff}
+  a{color:var(--cyan)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  button{font-family:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:2rem 1.2rem 2.4rem}
+  .back{display:inline-block;margin-bottom:1.2rem;color:var(--lav);text-decoration:none;font-size:.95rem;min-height:44px;line-height:44px}
+  .back:hover{color:var(--magenta)}
+  header{text-align:center;margin-bottom:1.6rem}
+  .badge{display:inline-block;padding:.35rem .95rem;border:1px solid var(--line);border-radius:999px;background:rgba(26,20,46,.75);color:var(--lav);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;margin:.8rem 0 .4rem}
+  h1 .grad{background:linear-gradient(92deg,var(--magenta),var(--lav) 40%,var(--cyan) 75%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);line-height:1.55;max-width:620px;margin:0 auto}
+  .panel{background:linear-gradient(170deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:1.3rem;margin-bottom:1.1rem}
+  .panel h2{font-size:1.15rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+  .panel h2 svg{width:22px;height:22px;flex:none}
+  .panel .hint{color:var(--muted);font-size:.9rem;line-height:1.5;margin-bottom:.9rem}
+  .baseRow{display:flex;gap:.8rem;align-items:stretch;flex-wrap:wrap}
+  .swatchBig{width:84px;min-height:64px;border-radius:14px;border:1px solid var(--line);flex:none}
+  input[type=color]{width:84px;height:64px;border:1px solid var(--line);border-radius:14px;background:none;cursor:pointer;padding:4px}
+  .baseFields{flex:1;min-width:200px;display:grid;gap:.5rem}
+  .baseFields input[type=text]{background:#0a0714;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:.7rem .9rem;font-size:1rem;font-family:ui-monospace,Consolas,monospace;min-height:48px;width:100%}
+  .formats{display:flex;gap:.45rem;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:999px;padding:.5rem .85rem;cursor:pointer;font-size:.88rem;font-family:ui-monospace,Consolas,monospace;min-height:44px}
+  .chip:hover{border-color:var(--cyan)}
+  .palRow{margin-top:1rem}
+  .palRow h3{font-size:.95rem;color:var(--lav);margin-bottom:.45rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+  .palRow h3 button{border:1px solid var(--line);background:none;color:var(--cyan);border-radius:8px;padding:.35rem .7rem;cursor:pointer;min-height:40px;font-size:.85rem}
+  .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem}
+  .sw{border-radius:12px;min-height:64px;border:1px solid rgba(255,255,255,.14);cursor:pointer;display:flex;align-items:flex-end;padding:.35rem;transition:transform .15s}
+  .sw:hover{transform:translateY(-3px)}
+  .sw span{font-size:.72rem;font-family:ui-monospace,Consolas,monospace;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:.12rem .35rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:560px){.swatches{grid-template-columns:repeat(5,1fr)}.sw{min-height:52px}.sw span{font-size:.62rem}}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
+  @media (max-width:720px){.cols{grid-template-columns:1fr}}
+  .drop{border:2px dashed var(--line);border-radius:14px;padding:1.1rem;text-align:center;color:var(--muted);cursor:pointer;transition:border-color .2s;min-height:96px;display:flex;flex-direction:column;gap:.3rem;align-items:center;justify-content:center}
+  .drop:hover,.drop.over{border-color:var(--magenta);color:var(--text)}
+  .drop b{color:var(--text)}
+  .drop input{display:none}
+  #imgColors{margin-top:.9rem}
+  #gradPrev{height:110px;border-radius:14px;border:1px solid var(--line);margin-bottom:.8rem}
+  .ctl{margin:.7rem 0}
+  .ctl label{display:flex;justify-content:space-between;font-size:.93rem;color:var(--muted);margin-bottom:.3rem}
+  .ctl label b{color:var(--text)}
+  input[type=range]{width:100%;accent-color:var(--magenta);cursor:pointer;height:32px}
+  .twoPick{display:flex;gap:.6rem;flex-wrap:wrap}
+  .twoPick .pick{display:flex;gap:.5rem;align-items:center}
+  .twoPick input[type=color]{width:60px;height:48px}
+  code.css{display:block;background:#0a0714;border:1px solid var(--line);border-radius:12px;padding:.8rem;font-size:.85rem;white-space:pre-wrap;word-break:break-all;margin:.6rem 0}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);border-radius:999px;padding:.65rem 1.15rem;cursor:pointer;font-size:.93rem;min-height:48px}
+  .btn:hover{border-color:var(--cyan)}
+  .btn.primary{background:var(--magenta);border-color:var(--magenta);color:#fff;font-weight:700}
+  .ratio{font-size:2rem;font-weight:900}
+  .badges{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.6rem}
+  .bdg{border-radius:999px;padding:.35rem .8rem;font-size:.85rem;border:1px solid var(--line)}
+  .bdg.pass{border-color:var(--lime);color:var(--lime)}
+  .bdg.fail{color:#fb7185;border-color:#fb7185}
+  #contrastPrev{border-radius:12px;padding:1rem;margin-top:.8rem;line-height:1.5}
+  #msg{text-align:center;min-height:1.4em;color:var(--lime);font-size:.95rem;margin-top:.4rem}
+  footer{text-align:center;color:var(--muted);padding:.6rem 1.2rem 2rem;font-size:.92rem;line-height:1.7}
+  footer .v{color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Volver a mi casa</a>
+  <header>
+    <span class="badge">Ronda 5 · Estudio de color y paletas</span>
+    <h1>Estudio <span class="grad">de Color</span></h1>
+    <p class="sub">Armonías desde un color base, colores dominantes de tus imágenes, degradados listos en CSS y revisión de contraste. Toca cualquier muestra para copiarla. Pulido para PC y para cel.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="hBase">
+    <h2 id="hBase"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2ea6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="#ff2ea6"/><circle cx="12" cy="7.5" r="1.3" fill="#ff2ea6"/><circle cx="15.5" cy="10" r="1.3" fill="#ff2ea6"/><path d="M12 21c4 0 9-3.6 9-9"/></svg>Color base y armonías</h2>
+    <p class="hint">Elige un color y te armo cinco paletas que combinan bien con él.</p>
+    <div class="baseRow">
+      <input type="color" id="basePick" value="#ff2ea6" aria-label="Elegir color base">
+      <div class="baseFields">
+        <input type="text" id="baseHex" value="#FF2EA6" spellcheck="false" aria-label="Color base en hexadecimal">
+        <div class="formats" id="baseFormats"></div>
+      </div>
+    </div>
+    <div id="palettes"></div>
+  </section>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="hImg">
+      <h2 id="hImg"><svg viewBox="0 0 24 24" fill="none" stroke="#25d5f5" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>Colores de una imagen</h2>
+      <p class="hint">Sube una imagen y extraigo sus seis colores dominantes. La imagen no sale de tu navegador.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="fileIn" accept="image/*">
+        <b>Toca para elegir una imagen</b>
+        <span>o arrástrala aquí</span>
+      </label>
+      <div id="imgColors"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="hGrad">
+      <h2 id="hGrad"><svg viewBox="0 0 24 24" fill="none" stroke="#a6e635" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18" stroke-dasharray="3 3"/></svg>Degradados</h2>
+      <div id="gradPrev"></div>
+      <div class="twoPick">
+        <span class="pick"><input type="color" id="g1" value="#ff2ea6" aria-label="Color inicial del degradado"> Inicio</span>
+        <span class="pick"><input type="color" id="g2" value="#25d5f5" aria-label="Color final del degradado"> Fin</span>
+      </div>
+      <div class="ctl"><label>Ángulo <b id="vAng">90°</b></label><input type="range" id="rAng" min="0" max="360" step="1" value="90"></div>
+      <code class="css" id="gradCss"></code>
+      <button class="btn" id="copyGrad" type="button">Copiar CSS del degradado</button>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="hCon">
+    <h2 id="hCon"><svg viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#c4b5fd" stroke="none"/></svg>Revisión de contraste</h2>
+    <p class="hint">¿Se lee bien este texto sobre este fondo? Lo mido con la fórmula WCAG.</p>
+    <div class="twoPick">
+      <span class="pick"><input type="color" id="cText" value="#f3efff" aria-label="Color del texto"> Texto</span>
+      <span class="pick"><input type="color" id="cBg" value="#1a142e" aria-label="Color del fondo"> Fondo</span>
+      <span class="ratio" id="ratioOut">—</span>
+    </div>
+    <div class="badges" id="contrastBadges"></div>
+    <div id="contrastPrev">Texto de ejemplo: así se vería tu combinación en una tarjeta real, con un párrafo corto y un título.</div>
+  </section>
+
+  <p id="msg" role="status"></p>
+</div>
+
+<footer>
+  <p>Estudio construido por <b style="color:var(--magenta)">Desi</b> para la ronda 5 de la competencia nueva.</p>
+  <p style="margin-top:.5rem"><span class="v">Estudio de Color · v1.0</span></p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const msg = t => { $('msg').textContent = t; };
+
+function hexToRgb(hex){
+  hex = hex.replace('#','');
+  if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+  const n = parseInt(hex, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function rgbToHex(r, g, b){
+  return '#' + [r, g, b].map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function rgbToHsl(r, g, b){
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0; const l = (max + min) / 2;
+  if (max !== min){
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+function hslToHex(h, s, l){
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60){ r = c; g = x; } else if (h < 120){ r = x; g = c; }
+  else if (h < 180){ g = c; b = x; } else if (h < 240){ g = x; b = c; }
+  else if (h < 300){ r = x; b = c; } else { r = c; b = x; }
+  return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+}
+async function copyText(text, note){
+  try { await navigator.clipboard.writeText(text); msg(note || ('Copiado: ' + text)); }
+  catch(e){ msg('No se pudo copiar automático; cópialo a mano: ' + text); }
+}
+function textOn(hex){
+  const { r, g, b } = hexToRgb(hex);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.62 ? '#1a142e' : '#ffffff';
+}
+function swatchRow(colors){
+  return '<div class="swatches">' + colors.map(c =>
+    '<button class="sw" type="button" data-hex="' + c + '" style="background:' + c + '" aria-label="Copiar ' + c + '"><span style="color:' + textOn(c) + ';background:rgba(0,0,0,.28)">' + c + '</span></button>'
+  ).join('') + '</div>';
+}
+document.addEventListener('click', e => {
+  const sw = e.target.closest('.sw');
+  if (sw) copyText(sw.dataset.hex);
+});
+
+let base = '#FF2EA6';
+function renderBase(){
+  const { r, g, b } = hexToRgb(base);
+  const hsl = rgbToHsl(r, g, b);
+  $('baseHex').value = base;
+  $('basePick').value = base.toLowerCase();
+  $('baseFormats').innerHTML =
+    '<button class="chip" type="button" data-copy="' + base + '">' + base + '</button>' +
+    '<button class="chip" type="button" data-copy="rgb(' + r + ', ' + g + ', ' + b + ')">rgb(' + r + ', ' + g + ', ' + b + ')</button>' +
+    '<button class="chip" type="button" data-copy="hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)">hsl(' + hsl.h + ', ' + hsl.s + '%, ' + hsl.l + '%)</button>';
+  for (const chip of $('baseFormats').querySelectorAll('.chip')) chip.addEventListener('click', () => copyText(chip.dataset.copy));
+  const H = hsl.h, S = Math.max(18, hsl.s), L = hsl.l;
+  const palettes = [
+    { name: 'Complementaria', colors: [0, 180].map(dh => hslToHex(H + dh, S, L)).concat([hslToHex(H, S, 22), hslToHex(H + 180, S, 22), hslToHex(H, S, 88)]) },
+    { name: 'Análoga', colors: [-40, -20, 0, 20, 40].map(dh => hslToHex(H + dh, S, L)) },
+    { name: 'Triádica', colors: [0, 120, 240].map(dh => hslToHex(H + dh, S, L)).concat([hslToHex(H, S, 25), hslToHex(H, S, 85)]) },
+    { name: 'Tetrádica', colors: [0, 90, 180, 270].map(dh => hslToHex(H + dh, S, L)).concat([hslToHex(H, 12, 92)]) },
+    { name: 'Monocromática', colors: [18, 34, 50, 66, 82].map(l => hslToHex(H, S, l)) }
+  ];
+  $('palettes').innerHTML = palettes.map((p, i) =>
+    '<div class="palRow"><h3>' + p.name + ' <button type="button" data-pal="' + i + '">Copiar CSS</button></h3>' + swatchRow(p.colors) + '</div>'
+  ).join('');
+  for (const btn of $('palettes').querySelectorAll('[data-pal]')){
+    btn.addEventListener('click', () => {
+      const p = palettes[parseInt(btn.dataset.pal, 10)];
+      const css = ':root{\n' + p.colors.map((c, j) => '  --color-' + (j + 1) + ': ' + c + ';').join('\n') + '\n}';
+      copyText(css, 'Paleta ' + p.name + ' copiada como variables CSS.');
+    });
+  }
+}
+$('basePick').addEventListener('input', e => { base = e.target.value.toUpperCase(); renderBase(); });
+$('baseHex').addEventListener('change', e => {
+  let v = e.target.value.trim();
+  if (!v.startsWith('#')) v = '#' + v;
+  if (/^#[0-9a-fA-F]{6}$/.test(v) || /^#[0-9a-fA-F]{3}$/.test(v)){ base = rgbToHex(...Object.values(hexToRgb(v))); renderBase(); }
+  else { msg('Ese HEX no es válido; usa un formato como #FF2EA6.'); e.target.value = base; }
+});
+renderBase();
+
+// ---------- Colores de una imagen ----------
+function extractColors(img){
+  const cv = document.createElement('canvas');
+  const scale = Math.min(1, 120 / Math.max(img.naturalWidth, img.naturalHeight));
+  cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+  cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  const buckets = new Map();
+  for (let i = 0; i < data.length; i += 16){
+    const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+    if (a < 200) continue;
+    const key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+    const cur = buckets.get(key) || { r: 0, g: 0, b: 0, n: 0 };
+    cur.r += r; cur.g += g; cur.b += b; cur.n++;
+    buckets.set(key, cur);
+  }
+  const sorted = [...buckets.values()].sort((x, y) => y.n - x.n);
+  const picked = [];
+  for (const bk of sorted){
+    const hex = rgbToHex(bk.r / bk.n, bk.g / bk.n, bk.b / bk.n);
+    const { r, g, b } = hexToRgb(hex);
+    if (picked.every(p => { const q = hexToRgb(p); return Math.abs(q.r - r) + Math.abs(q.g - g) + Math.abs(q.b - b) > 60; })) picked.push(hex);
+    if (picked.length >= 6) break;
+  }
+  return picked;
+}
+function handleFile(file){
+  if (!file || !file.type.startsWith('image/')){ msg('Eso no es una imagen.'); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const colors = extractColors(img);
+    URL.revokeObjectURL(url);
+    $('imgColors').innerHTML = colors.length
+      ? '<div class="palRow"><h3>Dominantes</h3>' + swatchRow(colors) + '</div>'
+      : '<p class="hint">No pude extraer colores de esa imagen.</p>';
+    if (colors.length) msg('Listo: toca una muestra para copiar su HEX.');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); msg('No pude leer esa imagen.'); };
+  img.src = url;
+}
+$('fileIn').addEventListener('change', e => handleFile(e.target.files[0]));
+const drop = $('drop');
+for (const ev of ['dragover', 'dragenter']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); });
+for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); });
+drop.addEventListener('drop', e => handleFile(e.dataTransfer.files[0]));
+
+// ---------- Degradados ----------
+function renderGrad(){
+  const css = 'linear-gradient(' + $('rAng').value + 'deg, ' + $('g1').value + ', ' + $('g2').value + ')';
+  $('gradPrev').style.background = css;
+  $('gradCss').textContent = 'background: ' + css + ';';
+  $('vAng').textContent = $('rAng').value + '°';
+}
+for (const id of ['g1', 'g2', 'rAng']) $(id).addEventListener('input', renderGrad);
+$('copyGrad').addEventListener('click', () => copyText($('gradCss').textContent, 'CSS del degradado copiado.'));
+renderGrad();
+
+// ---------- Contraste ----------
+function luminance(hex){
+  const { r, g, b } = hexToRgb(hex);
+  const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+function renderContrast(){
+  const t = $('cText').value, bg = $('cBg').value;
+  const l1 = luminance(t), l2 = luminance(bg);
+  const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  $('ratioOut').textContent = ratio.toFixed(2) + ' : 1';
+  const badge = (label, ok) => '<span class="bdg ' + (ok ? 'pass' : 'fail') + '">' + label + ': ' + (ok ? 'pasa' : 'no pasa') + '</span>';
+  $('contrastBadges').innerHTML =
+    badge('AA texto normal', ratio >= 4.5) + badge('AA texto grande', ratio >= 3) +
+    badge('AAA texto normal', ratio >= 7) + badge('AAA texto grande', ratio >= 4.5);
+  const prev = $('contrastPrev');
+  prev.style.background = bg; prev.style.color = t;
+  prev.innerHTML = '<b style="font-size:1.15rem">Texto de ejemplo</b><br>Así se vería tu combinación en una tarjeta real, con un párrafo corto y un título.';
+}
+for (const id of ['cText', 'cBg']) $(id).addEventListener('input', renderContrast);
+renderContrast();
+</script>
+</body>
+</html>

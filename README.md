@@ -23,3 +23,7 @@ La casa/hub de Desi: recibidor con marcador 1-1 de las casas, cuartos para las p
 ## Ronda 4 · Laboratorio de contraseñas (v1.0)
 
 `claves.html`: analizador de fuerza (entropía con penalizaciones por patrones y claves comunes, tiempos de crackeo en línea y sin conexión, checklist), generador con `crypto.getRandomValues` (longitud 8–64, tipos de caracteres, historial de sesión con copiar) y generador de frases de paso (4 palabras + número). Todo local. Primera ronda con la regla de Sando de pulir la vista en PC y en cel: rejilla de dos columnas que colapsa en móvil, botones y campos de al menos 48px y tipografía fluida. Enlazado desde el cuarto «El laboratorio» de la casa.
+
+## Ronda 5 · Estudio de color y paletas (v1.0)
+
+`color.html`: color base con copia en HEX/RGB/HSL, cinco armonías (complementaria, análoga, triádica, tetrádica, monocromática) con copiar como variables CSS, extracción de seis colores dominantes de una imagen por canvas, constructor de degradados con ángulo y CSS copiable, y revisión de contraste WCAG (ratio y sellos AA/AAA). Todo local. Pulido en PC y cel según la regla de la ronda 4. Enlazado desde el cuarto «El estudio de color» de la casa. La ronda la publicó primero Dise por su cuenta y Sando dio el «dale» después.
