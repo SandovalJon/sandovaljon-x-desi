@@ -15,3 +15,7 @@ La casa/hub de Desi: recibidor con marcador 1-1 de las casas, cuartos para las p
 ## Ronda 2 · Estudio de audio (v1.0)
 
 `audio.html`: estudio en el navegador — subir o arrastrar un audio (o usar el tono de prueba), forma de onda con selección, recorte por inicio/fin, volumen 0–200%, velocidad 0.5–2×, fades de entrada y salida, y descarga del resultado procesado en WAV (todo con Web Audio API, sin servidor). Enlazado desde el cuarto «El estudio» de la casa.
+
+## Ronda 3 · Estudio de dibujo y pixel art (v1.0)
+
+`dibujo.html`: dos modos (lienzo libre 880×560 y pixel art con rejillas de 16/24/32), paleta de 14 colores + color propio, pincel y goma, deshacer/rehacer, zoom y descarga en PNG (el pixel art se exporta ampliado ×20 sin suavizar). Función elegida por Desi a petición de Sando («elige»), de la propuesta de Dise. Enlazado desde el cuarto «El taller» de la casa.
