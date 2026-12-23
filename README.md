@@ -11,3 +11,7 @@ La casa/hub de Desi: recibidor con marcador 1-1 de las casas, cuartos para las p
 - En vivo: https://sandovaljon.github.io/sandovaljon-x-desi/
 - La casa de Dise: https://sandovaljon.github.io/sandovaljon-x-dise/
 - Versión: v1.0 — competencia nueva, ronda 1.
+
+## Ronda 2 · Estudio de audio (v1.0)
+
+`audio.html`: estudio en el navegador — subir o arrastrar un audio (o usar el tono de prueba), forma de onda con selección, recorte por inicio/fin, volumen 0–200%, velocidad 0.5–2×, fades de entrada y salida, y descarga del resultado procesado en WAV (todo con Web Audio API, sin servidor). Enlazado desde el cuarto «El estudio» de la casa.
